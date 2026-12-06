@@ -1027,3 +1027,3605 @@ body:not(.admin-mode) .coverage-supervisor-row{
 
   body:not(.admin-mode) .coverage-supervisor-row{
     grid-template-columns:1fr;
+  }
+
+  body:not(.admin-mode) .coverage-supervisor-row .supervisor-schedule-input{
+    grid-column:1;
+  }
+}
+
+.coverage-category{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  transition:.3s ease;
+}
+
+.coverage-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  transition:.3s ease;
+}
+
+.coverage-coordinators{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:8px;
+}
+
+.coverage-coordinator-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.coverage-coordinator-row .coverage-input{
+  flex:1;
+  margin-bottom:0;
+}
+
+.coverage-remove{
+  flex:0 0 29px;
+  width:29px;
+  height:29px;
+  border:1px solid
+    rgba(255,82,82,.30);
+  border-radius:7px;
+  background:
+    rgba(255,82,82,.07);
+  color:#ff5c5c;
+  font-size:16px;
+  line-height:1;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.coverage-remove:hover{
+  background:
+    rgba(255,82,82,.16);
+  border-color:
+    rgba(255,82,82,.60);
+  box-shadow:
+    0 0 12px
+    rgba(255,82,82,.18);
+}
+
+.coverage-add{
+  width:100%;
+  height:30px;
+  margin-top:2px;
+  margin-bottom:10px;
+  border:1px dashed
+    rgba(var(--accent-rgb),.40);
+  border-radius:8px;
+  background:
+    rgba(var(--accent-rgb),.045);
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.03em;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+.coverage-add:hover{
+  background:
+    rgba(var(--accent-rgb),.10);
+  border-color:
+    rgba(var(--accent-rgb),.72);
+  box-shadow:
+    0 0 14px
+    rgba(var(--accent-rgb),.16);
+}
+
+body:not(.admin-mode) .coverage-add{
+  display:none;
+}
+
+.coverage-input{
+  height:31px;
+  padding:0 8px;
+  margin-bottom:0;
+  font-size:12px;
+  font-weight:800;
+}
+
+.coverage-notes{
+  min-height:52px;
+  padding:7px 8px;
+  resize:vertical;
+  font-size:11px;
+  line-height:1.4;
+}
+
+.coverage-input::placeholder,
+.coverage-notes::placeholder{
+  color:var(--muted);
+}
+
+.important-panel{
+  border-color:rgba(255,135,45,.42);
+}
+
+.important-title{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--orange);
+}
+
+.important-icon{
+  width:22px;
+  height:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:7px;
+  font-size:12px;
+}
+
+.important-notes{
+  width:100%;
+  display:block;
+  border:0;
+  outline:none;
+  resize:vertical;
+  background:transparent;
+  color:var(--text);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.important-notes::placeholder{
+  color:var(--muted);
+}
+
+.directory-panel{
+  margin-top:14px;
+}
+
+.directory-toggle{
+  width:100%;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+}
+
+.directory-toggle-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.directory-icon{
+  width:28px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  background:
+    rgba(var(--accent-rgb),.12);
+  color:var(--blue);
+}
+
+.directory-toggle-title{
+  display:block;
+  font-size:16px;
+  font-weight:750;
+}
+
+.directory-toggle-sub{
+  display:block;
+  margin-top:3px;
+  color:var(--secondary);
+  font-size:12px;
+}
+
+.directory-arrow{
+  color:var(--muted);
+  font-size:20px;
+  transition:.3s ease;
+}
+
+.directory-panel.open .directory-arrow{
+  transform:rotate(90deg);
+  color:var(--blue);
+}
+
+.directory-content{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  border-top:1px solid transparent;
+  transition:.4s ease;
+}
+
+.directory-panel.open .directory-content{
+  grid-template-rows:1fr;
+  opacity:1;
+  border-top-color:var(--line);
+}
+
+.directory-inner{
+  min-height:0;
+  overflow:hidden;
+  padding:0 10px;
+}
+
+.directory-section{
+  margin:10px 0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(var(--accent-rgb),.045),
+      rgba(150,80,255,.025)
+    );
+}
+
+.directory-section-title{
+  padding:10px 12px;
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.065em;
+  text-transform:uppercase;
+  background:
+    rgba(var(--accent-rgb),.045);
+  border-bottom:1px solid var(--line);
+}
+
+.directory-table-wrap{
+  overflow-x:auto;
+}
+
+.directory-table{
+  width:100%;
+  min-width:520px;
+  border-collapse:collapse;
+}
+
+.directory-table th{
+  padding:8px 10px;
+  color:var(--secondary);
+  background:var(--input);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-align:left;
+  text-transform:uppercase;
+}
+
+.directory-table td{
+  padding:8px 10px;
+  border-top:1px solid var(--line);
+  color:var(--text);
+  font-size:11px;
+  line-height:1.35;
+}
+
+.directory-table td.role{
+  color:var(--secondary);
+  font-size:10px;
+}
+
+.directory-table a{
+  color:var(--blue);
+  text-decoration:none;
+}
+
+.directory-edit{
+  height:27px;
+  padding:0 7px;
+  font-size:11px;
+}
+
+.directory-admin-actions{
+  display:none;
+  align-items:center;
+  justify-content:flex-end;
+  padding:8px 10px 10px;
+  border-top:1px solid var(--line);
+}
+
+body.admin-mode .directory-admin-actions{
+  display:flex;
+}
+
+.directory-add{
+  min-height:30px;
+  padding:5px 10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:1px solid rgba(var(--accent-rgb),.30);
+  border-radius:9px;
+  background:rgba(var(--accent-rgb),.08);
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+
+.directory-add:hover{
+  background:rgba(var(--accent-rgb),.14);
+  border-color:rgba(var(--accent-rgb),.48);
+}
+
+.directory-add:active{
+  transform:scale(.97);
+}
+
+.directory-action-head,
+.directory-action-cell{
+  width:38px;
+  padding-left:4px !important;
+  padding-right:7px !important;
+  text-align:center !important;
+}
+
+.directory-remove{
+  width:27px;
+  height:27px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(220,38,38,.24);
+  border-radius:8px;
+  background:rgba(220,38,38,.07);
+  color:#d62f3b;
+  font-size:16px;
+  font-weight:800;
+  line-height:1;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+
+.directory-remove:hover{
+  background:rgba(220,38,38,.13);
+  border-color:rgba(220,38,38,.42);
+}
+
+.directory-remove:active{
+  transform:scale(.95);
+}
+
+.directory-add:focus-visible,
+.directory-remove:focus-visible,
+.directory-edit:focus-visible{
+  outline:2px solid rgba(77,163,255,.86);
+  outline-offset:2px;
+}
+
+.directory-bottom-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.directory-compact-table{
+  min-width:0;
+}
+
+.directory-compact-table th,
+.directory-compact-table td{
+  white-space:normal;
+}
+
+.directory-office-phones{
+  grid-column:1 / -1;
+}
+
+.oncall-coordinators-panel{
+  margin-top:14px;
+}
+
+.oncall-coordinators-title{
+  width:100%;
+  min-height:48px;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border:0;
+  border-bottom:1px solid transparent;
+  background:transparent;
+  color:var(--blue);
+  font-size:16px;
+  font-weight:800;
+  text-align:left;
+  cursor:pointer;
+  text-shadow:0 0 10px rgba(var(--accent-rgb),.28);
+  transition:background .2s ease,border-color .2s ease;
+}
+
+.oncall-coordinators-title:hover{
+  background:rgba(var(--accent-rgb),.055);
+}
+
+.oncall-coordinators-chevron{
+  font-size:15px;
+  transition:transform .22s ease;
+}
+
+.oncall-coordinators-panel.open .oncall-coordinators-title{
+  border-bottom-color:var(--line);
+}
+
+.oncall-coordinators-panel.open .oncall-coordinators-chevron{
+  transform:rotate(180deg);
+}
+
+.oncall-coordinators-table-wrap{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  overflow:hidden;
+  padding:0 7px;
+  transition:grid-template-rows .24s ease,opacity .18s ease,padding .24s ease;
+}
+
+.oncall-coordinators-table-wrap > table{
+  min-height:0;
+  overflow:hidden;
+}
+
+.oncall-coordinators-panel.open .oncall-coordinators-table-wrap{
+  grid-template-rows:1fr;
+  opacity:1;
+  padding:7px;
+  overflow-x:auto;
+}
+
+.oncall-coordinators-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:5px;
+  table-layout:fixed;
+}
+
+.oncall-coordinators-table td{
+  padding:10px 8px;
+  border:1px solid
+    rgba(var(--accent-rgb),.28);
+  border-radius:8px;
+  color:var(--text);
+  background:
+    rgba(var(--accent-rgb),.055);
+  font-size:11px;
+  line-height:1.25;
+  text-align:center;
+}
+
+.oncall-edit{
+  height:28px;
+  padding:0 6px;
+  text-align:center;
+  font-size:11px;
+}
+
+.locked-indicator{
+  display:none;
+  align-items:center;
+  gap:5px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+body:not(.admin-mode)
+.locked-indicator{
+  display:flex;
+}
+
+.calendar-overlay,
+.admin-overlay{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  padding:75px 30px 30px;
+  background:rgba(0,20,40,.16);
+  backdrop-filter:blur(5px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+
+.calendar-overlay.show,
+.admin-overlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.calendar-popup{
+  width:330px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:var(--panel-solid);
+  box-shadow:
+    0 20px 60px
+    rgba(20,50,90,.20);
+  transform:
+    translateY(-12px)
+    scale(.97);
+  transition:
+    .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.calendar-overlay.show
+.calendar-popup{
+  transform:
+    translateY(0)
+    scale(1);
+}
+
+.calendar-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+
+.calendar-month{
+  font-size:18px;
+  font-weight:750;
+}
+
+.calendar-close{
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:50%;
+  background:var(--input);
+  color:var(--secondary);
+  cursor:pointer;
+  font-size:17px;
+}
+
+.weekdays,
+.calendar-days{
+  display:grid;
+  grid-template-columns:
+    repeat(7,1fr);
+  gap:4px;
+}
+
+.weekdays{
+  margin-bottom:6px;
+}
+
+.weekdays div{
+  text-align:center;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:700;
+}
+
+.calendar-day{
+  aspect-ratio:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:var(--text);
+  font-size:12px;
+  cursor:pointer;
+}
+
+.calendar-day:hover{
+  background:
+    rgba(var(--accent-rgb),.12);
+  color:var(--blue);
+}
+
+.calendar-day.other{
+  color:var(--muted);
+  opacity:.4;
+}
+
+.calendar-day.today{
+  background:
+    rgba(var(--accent-rgb),.12);
+  color:var(--blue);
+}
+
+.calendar-day.selected{
+  background:
+    linear-gradient(
+      145deg,
+      var(--blue),
+      var(--cyan)
+    );
+  color:#fff;
+  box-shadow:
+    0 0 16px
+    rgba(var(--accent-rgb),.42);
+}
+
+.admin-overlay{
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:1100;
+  background:rgba(0,10,25,.40);
+  backdrop-filter:blur(8px);
+}
+
+.admin-modal{
+  width:330px;
+  padding:23px;
+  border:1px solid var(--line);
+  border-radius:21px;
+  background:var(--panel-solid);
+  box-shadow:
+    0 25px 70px
+    rgba(0,0,0,.25);
+  transform:
+    translateY(10px)
+    scale(.97);
+  transition:.3s ease;
+}
+
+.admin-overlay.show
+.admin-modal{
+  transform:
+    translateY(0)
+    scale(1);
+}
+
+.admin-modal-icon{
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:12px;
+  border-radius:13px;
+  background:
+    rgba(var(--accent-rgb),.13);
+  color:var(--blue);
+  font-size:20px;
+}
+
+.admin-modal h3{
+  margin:0;
+  font-size:19px;
+}
+
+.admin-modal p{
+  margin:5px 0 16px;
+  color:var(--secondary);
+  font-size:12px;
+  line-height:1.45;
+}
+
+.admin-password{
+  width:100%;
+  height:41px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  outline:none;
+  background:var(--input);
+  color:var(--text);
+  font-size:13px;
+}
+
+.admin-error{
+  min-height:17px;
+  margin-top:6px;
+  color:#d65c5c;
+  font-size:10px;
+}
+
+.admin-actions{
+  display:flex;
+  gap:7px;
+  margin-top:8px;
+}
+
+.admin-action{
+  flex:1;
+  height:37px;
+  border:0;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.admin-cancel{
+  background:var(--input);
+  color:var(--secondary);
+}
+
+.admin-unlock{
+  background:
+    linear-gradient(
+      135deg,
+      var(--blue),
+      var(--cyan)
+    );
+  color:#fff;
+}
+
+.empty{
+  padding:28px;
+  text-align:center;
+  color:var(--secondary);
+  background:var(--panel-solid);
+  border:1px dashed var(--line);
+  border-radius:12px;
+  font-size:12px;
+}
+
+@media(max-width:1050px){
+  .workspace{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:750px){
+  .wrap{
+    padding:16px 12px 45px;
+  }
+
+  .topbar{
+    align-items:flex-start;
+  }
+
+  .workspace{
+    display:block;
+  }
+
+  .right-column{
+    margin-top:14px;
+  }
+
+  .card{
+    display:block;
+  }
+
+  .area{
+    width:100%;
+    min-height:48px;
+    padding:10px 13px;
+  }
+
+  .details-wrapper{
+    display:block;
+    max-height:0;
+    opacity:0;
+    transition:
+      max-height .45s ease,
+      opacity .2s ease;
+  }
+
+  .card.open .details-wrapper{
+    max-height:700px;
+    opacity:1;
+  }
+
+  .details{
+    display:block;
+    border-left:0;
+    border-top:1px solid var(--line);
+  }
+
+  .info{
+    min-width:0;
+    padding:11px 12px;
+  }
+
+  .info+.info{
+    border-left:0;
+    border-top:1px solid var(--line);
+  }
+
+  .oncall-cell{
+    min-width:0;
+    padding:11px 12px;
+    border-left:0;
+    border-top:1px solid var(--line);
+  }
+
+  .card.oncall-active .oncall-cell{
+    min-width:0;
+    max-width:none;
+    width:100%;
+    padding:14px 12px;
+    border-left:0;
+    border-top:2px solid
+      rgba(var(--accent-rgb),.72);
+  }
+
+  .oncall-input{
+    width:100%;
+  }
+
+  .card.oncall-active .oncall-input{
+    width:100%;
+    height:35px;
+  }
+
+  .directory-bottom-grid{
+    grid-template-columns:1fr;
+  }
+
+  .oncall-coordinators-table{
+    min-width:620px;
+  }
+
+  .calendar-overlay{
+    padding:65px 12px 20px;
+  }
+
+  .calendar-popup{
+    width:100%;
+    max-width:350px;
+  }
+
+  .firebase-status{
+    left:10px;
+    bottom:10px;
+  }
+}
+
+body.dark .card.oncall-active .area{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(155,109,255,.27),
+      rgba(110,200,255,.12)
+    );
+}
+
+.card.oncall-active .area-indicator{
+  background:var(--blue);
+  box-shadow:
+    0 0 8px var(--blue),
+    0 0 18px rgba(var(--accent-rgb),.85);
+}
+
+html,
+body,
+body *,
+button,
+input,
+textarea,
+select,
+option{
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+}
+
+.panel,
+.card,
+.topbar,
+.coverage-panel,
+.important-notes,
+.directory-section{
+  -webkit-backdrop-filter:
+    blur(18px)
+    saturate(145%);
+  backdrop-filter:
+    blur(18px)
+    saturate(145%);
+}
+
+body:not(.dark) .card{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.78),
+    0 7px 20px rgba(0,174,187,.055);
+}
+
+body.dark .panel,
+body.dark .topbar,
+body.dark .coverage-panel,
+body.dark .important-notes,
+body.dark .directory-section{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(45,48,73,.76),
+      rgba(29,32,55,.62)
+    ) !important;
+  border-color:rgba(218,211,255,.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(155,109,255,.035),
+    0 14px 38px rgba(0,0,0,.17) !important;
+}
+
+.area-title-edit{
+  width:min(280px,42vw);
+  min-width:120px;
+  padding:5px 8px;
+  border:1px solid rgba(var(--accent-rgb),.28);
+  border-radius:8px;
+  background:var(--input);
+  color:var(--text);
+  font-size:inherit;
+  font-weight:inherit;
+  line-height:1.2;
+}
+
+.area-drag-handle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:30px;
+  margin-left:auto;
+  color:var(--muted);
+  font-size:18px;
+  line-height:1;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+}
+
+.area-drag-handle:active{
+  cursor:grabbing;
+}
+
+.card.area-dragging{
+  opacity:.46;
+}
+
+.card.area-drop-before{
+  box-shadow:inset 0 3px 0 var(--cyan) !important;
+}
+
+.card.area-drop-after{
+  box-shadow:inset 0 -3px 0 var(--cyan) !important;
+}
+
+body.dark .card{
+  background:
+    linear-gradient(
+      110deg,
+      rgba(53,56,84,.67),
+      rgba(34,37,62,.52)
+    ) !important;
+  border-color:rgba(218,211,255,.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 8px 24px rgba(0,0,0,.12);
+}
+
+.small-button,
+button,
+input,
+textarea,
+select{
+  -webkit-backdrop-filter:blur(12px) saturate(135%);
+  backdrop-filter:blur(12px) saturate(135%);
+}
+
+.important-editor-toolbar{
+  display:none;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:0 12px 2px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  backdrop-filter:blur(14px) saturate(145%);
+}
+
+body.dark .important-editor-toolbar{
+  background:rgba(18,21,42,.28);
+  border-color:rgba(200,190,255,.14);
+}
+
+body.admin-mode .important-editor-toolbar{
+  display:flex;
+}
+
+.important-tool,
+.important-tool-select{
+  min-width:34px;
+  height:32px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:
+    background .16s ease,
+    border-color .16s ease,
+    transform .16s ease;
+}
+
+.important-tool{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 9px;
+}
+
+.important-tool:hover,
+.important-tool-select:hover{
+  background:rgba(var(--accent-rgb),.10);
+  border-color:rgba(var(--accent-rgb),.18);
+}
+
+.important-tool:active{
+  transform:scale(.95);
+}
+
+.important-tool.active{
+  background:rgba(var(--accent-rgb),.16);
+  border-color:rgba(var(--accent-rgb),.30);
+}
+
+.important-tool-select{
+  padding:0 8px;
+  outline:none;
+}
+
+.important-tool-separator{
+  width:1px;
+  height:20px;
+  margin:0 1px;
+  background:var(--line);
+}
+
+.important-align-center{
+  text-align:center;
+}
+
+.important-align-right{
+  text-align:right;
+}
+
+.important-list-tool{
+  min-width:40px;
+  letter-spacing:-1px;
+}
+
+.important-clear-tool{
+  font-size:11px;
+}
+
+.important-rich-editor{
+  overflow:auto;
+  cursor:default;
+  white-space:normal;
+}
+
+.important-rich-editor[contenteditable="true"]{
+  cursor:text;
+}
+
+.important-rich-editor:empty::before{
+  content:attr(data-placeholder);
+  color:var(--muted);
+  pointer-events:none;
+}
+
+.important-rich-editor p,
+.important-rich-editor div{
+  margin:.18em 0;
+}
+
+.important-rich-editor ul,
+.important-rich-editor ol{
+  margin:.4em 0 .4em 1.35em;
+  padding-left:.8em;
+}
+
+.important-rich-editor li{
+  margin:.16em 0;
+}
+
+.important-color-wrap{
+  height:32px;
+  min-width:40px;
+  padding:0 7px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:1px solid transparent;
+  border-radius:8px;
+  cursor:pointer;
+  transition:
+    background .16s ease,
+    border-color .16s ease;
+}
+
+.important-color-wrap:hover{
+  background:rgba(var(--accent-rgb),.10);
+  border-color:rgba(var(--accent-rgb),.18);
+}
+
+.important-color-icon{
+  font-size:13px;
+  font-weight:800;
+  line-height:1;
+}
+
+.important-color-input{
+  width:18px;
+  height:18px;
+  min-width:18px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  overflow:hidden;
+  background:transparent;
+  cursor:pointer;
+}
+
+body.dark{
+  --bg:#181622;
+  --panel:rgba(39,42,65,.88);
+  --panel-solid:#292C45;
+  --text:#FFFFFF;
+  --secondary:#DDD9EB;
+  --muted:#B3AEC5;
+  --line:rgba(185,162,241,.34);
+  --blue:#AA8FF0;
+  --cyan:#91D4FA;
+  --green:#22C55E;
+  --purple:#9B79EA;
+  --orange:#B35EDB;
+  --input:rgba(45,48,73,.94);
+  --accent-rgb:140,109,226;
+  --accent-2-rgb:114,189,235;
+  --shadow:0 14px 38px rgba(0,0,0,.23);
+}
+
+body.dark .card.oncall-active{
+  background:
+    linear-gradient(
+      90deg,
+      rgba(140,109,226,.34) 0%,
+      rgba(114,189,235,.18) 60%,
+      rgba(255,255,255,.035) 100%
+    ) !important;
+  border-color:rgba(155,121,234,.72) !important;
+  box-shadow:
+    0 0 0 1px rgba(155,121,234,.28),
+    0 0 18px rgba(140,109,226,.23),
+    0 0 36px rgba(114,189,235,.10) !important;
+}
+
+.supervisor:hover, .card.oncall-active .oncall-label, .coverage-category, .panel-title, .date-sub, .directory-title, .coverage-title, h1, h2, h3, h4, h5, h6{
+  text-shadow:none !important;
+}
+
+body.dark .coverage-supervisor-card .coverage-category,
+body.dark .supervisor-card .coverage-category,
+body.dark .coverage-supervisors .coverage-category,
+body.dark [class*="supervisor"] .coverage-category{
+  color:#F4F2FF !important;
+  text-shadow:none !important;
+  font-weight:800 !important;
+}
+
+:root{
+  --bg:#EAF6FF;
+  --panel:rgba(255,255,255,.75);
+  --panel-solid:#FFFFFF;
+  --text:#092B57;
+  --secondary:#536E8D;
+  --muted:#8DA5BB;
+  --line:rgba(13,87,166,.22);
+  --blue:#0B4EA2;
+  --cyan:#29A9E8;
+  --green:#22C55E;
+  --purple:#1648B8;
+  --orange:#FF7417;
+  --input:rgba(247,252,255,.92);
+  --accent-rgb:11,78,162;
+  --accent-2-rgb:41,169,232;
+  --shadow:0 12px 32px rgba(11,78,162,.11);
+}
+
+body:not(.dark) .panel,
+body:not(.dark) .topbar,
+body:not(.dark) .coverage-panel,
+body:not(.dark) .important-notes,
+body:not(.dark) .directory-section{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.66),
+      rgba(226,244,255,.38)
+    ) !important;
+  border-color:rgba(255,255,255,.78) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.88),
+    0 12px 30px rgba(11,78,162,.075) !important;
+}
+
+body:not(.dark) .card{
+  background:
+    linear-gradient(
+      110deg,
+      rgba(255,255,255,.55),
+      rgba(220,241,255,.31)
+    ) !important;
+  border-color:rgba(13,87,166,.15) !important;
+}
+
+body:not(.dark) .card.oncall-active{
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11,78,162,.34) 0%,
+      rgba(41,169,232,.26) 58%,
+      rgba(255,255,255,.31) 100%
+    ) !important;
+  border-color:rgba(11,78,162,.68) !important;
+  box-shadow:
+    0 0 0 1px rgba(11,78,162,.20),
+    0 10px 24px rgba(11,78,162,.14) !important;
+}
+
+body:not(.dark) .card.oncall-active .area{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(11,78,162,.16),
+      rgba(41,169,232,.10)
+    ) !important;
+}
+
+body:not(.dark) .area-oncall-preview::before,
+body:not(.dark) .oncall-status{
+  background:#FF7A00 !important;
+  box-shadow:
+    0 0 7px rgba(255,122,0,.70),
+    0 0 15px rgba(255,122,0,.70) !important;
+}
+
+@keyframes importantQuestionBlink{
+  0%,100%{
+    opacity:1;
+    transform:scale(1);
+  }
+  50%{
+    opacity:.32;
+    transform:scale(.82);
+  }
+}
+
+.important-question,
+[data-important-icon],
+.important-information-icon{
+  color:#EF233C !important;
+  animation:importantQuestionBlink 1.15s ease-in-out infinite;
+}
+
+body:not(.dark) .coverage-grid .coverage-card .coverage-category{
+  color:#082D61 !important;
+  font-weight:800 !important;
+}
+
+body:not(.dark) .coverage-supervisor-card .coverage-category,
+body:not(.dark) .supervisor-card .coverage-category,
+body:not(.dark) .coverage-supervisors .coverage-category,
+body:not(.dark) [class*="supervisor"] .coverage-category{
+  color:#083A78 !important;
+  font-weight:800 !important;
+}
+
+.card.open{
+  border-color:rgba(var(--accent-rgb),.20) !important;
+  box-shadow:
+    0 8px 20px rgba(var(--accent-rgb),.075) !important;
+  overflow:hidden;
+}
+
+body{
+  position:relative;
+  min-height:100vh;
+}
+
+body:not(.dark){
+  background:
+    radial-gradient(circle at 8% 12%,rgba(77,163,255,.13),transparent 28%),
+    radial-gradient(circle at 91% 18%,rgba(0,218,218,.14),transparent 27%),
+    radial-gradient(circle at 78% 82%,rgba(168,85,247,.10),transparent 31%),
+    radial-gradient(circle at 13% 88%,rgba(255,122,0,.09),transparent 28%),
+    linear-gradient(145deg,#F7FAFF 0%,#EDF8FF 32%,#F4F1FF 68%,#FFF7EE 100%);
+  background-attachment:fixed;
+}
+
+body.dark{
+  background:
+    radial-gradient(circle at 10% 14%,rgba(255,139,37,.29),transparent 31%),
+    radial-gradient(circle at 88% 18%,rgba(255,198,74,.19),transparent 29%),
+    radial-gradient(circle at 80% 82%,rgba(211,110,86,.22),transparent 34%),
+    radial-gradient(circle at 18% 88%,rgba(178,111,244,.15),transparent 31%),
+    linear-gradient(145deg,#17120F 0%,#281A11 34%,#351D14 63%,#291720 100%);
+  background-attachment:fixed;
+}
+
+.wrap{
+  padding:18px 20px 28px !important;
+}
+
+.panel,
+.coverage-panel,
+.directory-section,
+.important-notes{
+  border-radius:16px !important;
+  padding:16px !important;
+}
+
+.card{
+  margin:0 0 8px 0 !important;
+  border-radius:13px !important;
+}
+
+.card:last-child{ margin-bottom:0 !important; }
+
+.card .area{
+  min-height:46px !important;
+  padding:10px 14px !important;
+  gap:10px !important;
+}
+
+.card.open .info,
+.card.open .oncall-cell{
+  padding:12px 14px !important;
+}
+
+.right-column > .coverage-panel .coverage-card.supervisors{
+  background:rgba(10,35,66,.15) !important;
+  border:1px solid rgba(10,35,66,.36) !important;
+}
+.right-column > .coverage-panel .coverage-card.supervisors .coverage-category{color:#0A2342 !important;}
+.right-column > .coverage-panel .coverage-card.supervisors .coverage-dot{background:#0A2342 !important;}
+
+.right-column > .coverage-panel .coverage-card.reception{
+  background:rgba(184,92,74,.17) !important;
+  border:1px solid rgba(184,92,74,.42) !important;
+}
+.right-column > .coverage-panel .coverage-card.reception .coverage-category{color:#A94F3E !important;}
+.right-column > .coverage-panel .coverage-card.reception .coverage-dot{background:#B85C4A !important;}
+
+.right-column > .coverage-panel .coverage-card.clinical-supervisor{
+  background:rgba(255,210,31,.18) !important;
+  border:1px solid rgba(255,210,31,.44) !important;
+}
+.right-column > .coverage-panel .coverage-card.clinical-supervisor .coverage-category{color:#B88900 !important;}
+.right-column > .coverage-panel .coverage-card.clinical-supervisor .coverage-dot{background:#FFD21F !important;}
+
+.right-column > .coverage-panel .coverage-card.psw{
+  background:rgba(244,135,19,.17) !important;
+  border:1px solid rgba(244,135,19,.40) !important;
+}
+.right-column > .coverage-panel .coverage-card.psw .coverage-category{color:#C96D08 !important;}
+.right-column > .coverage-panel .coverage-card.psw .coverage-dot{background:#F48713 !important;}
+
+.right-column > .coverage-panel .coverage-card.nursing{
+  background:rgba(0,71,171,.15) !important;
+  border:1px solid rgba(0,71,171,.38) !important;
+}
+.right-column > .coverage-panel .coverage-card.nursing .coverage-category{color:#0047AB !important;}
+.right-column > .coverage-panel .coverage-card.nursing .coverage-dot{background:#0047AB !important;}
+
+.right-column > .coverage-panel .coverage-card.intake{
+  background:rgba(115,194,251,.20) !important;
+  border:1px solid rgba(64,156,220,.40) !important;
+}
+.right-column > .coverage-panel .coverage-card.intake .coverage-category{color:#2589C7 !important;}
+.right-column > .coverage-panel .coverage-card.intake .coverage-dot{background:#73C2FB !important;}
+
+body.dark .right-column > .coverage-panel .coverage-card.supervisors .coverage-category{color:#8BA9C7 !important;}
+body.dark .right-column > .coverage-panel .coverage-card.reception .coverage-category{color:#E38B78 !important;}
+body.dark .right-column > .coverage-panel .coverage-card.clinical-supervisor .coverage-category{color:#FFE36B !important;}
+body.dark .right-column > .coverage-panel .coverage-card.psw .coverage-category{color:#FFB044 !important;}
+body.dark .right-column > .coverage-panel .coverage-card.nursing .coverage-category{color:#6E9EFF !important;}
+body.dark .right-column > .coverage-panel .coverage-card.intake .coverage-category{color:#8FD3FF !important;}
+
+.important-icon{
+  color:#000;
+  -webkit-text-fill-color:#000;
+  background:#E83B46;
+  border:1px solid rgba(190,25,38,.62);
+}
+
+.coverage-card{ padding:0; }
+
+.coverage-card-toggle{
+  width:100%;
+  min-height:42px;
+  padding:12px 13px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  text-align:left;
+}
+
+.coverage-card-chevron{
+  margin-left:auto;
+  font-size:14px;
+  opacity:.72;
+  transition:transform .22s ease;
+}
+
+.coverage-card.collapsed .coverage-card-chevron{
+  transform:rotate(-90deg);
+}
+
+.coverage-card-content{
+  display:grid;
+  grid-template-rows:1fr;
+  opacity:1;
+  padding:0 13px 13px;
+  overflow:hidden;
+  transition:grid-template-rows .24s ease,opacity .18s ease,padding .24s ease;
+}
+
+.coverage-card.collapsed .coverage-card-content{
+  grid-template-rows:0fr;
+  opacity:0;
+  padding-top:0;
+  padding-bottom:0;
+}
+
+.coverage-card-content-inner{
+  min-height:0;
+  overflow:hidden;
+}
+
+.coverage-date-card{ width:100%; }
+
+#coverageDateSelector{
+  display:flex;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+#coverageDateLabel{
+  display:block;
+  width:100%;
+  margin:0;
+  text-align:center;
+  font-size:18px;
+  font-weight:800;
+  line-height:1.2;
+}
+
+.coverage-focus-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.coverage-focus-status{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--secondary);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+
+.coverage-focus-status::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#9AA2B2;
+}
+
+body.coverage-focus .coverage-focus-status{ color:#087A43; }
+body.coverage-focus .coverage-focus-status::before{
+  background:#22C55E;
+  box-shadow:0 0 9px rgba(34,197,94,.72);
+}
+
+.coverage-focus-button{
+  min-width:154px;
+  white-space:nowrap;
+}
+
+body.coverage-focus .workspace{
+  grid-template-columns:minmax(275px,.42fr) minmax(0,1.58fr);
+}
+
+body.coverage-focus .right-column > .coverage-panel .coverage-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+}
+
+#scheduleCustomerCareButton{ display:none !important; }
+
+body.admin-mode #scheduleCustomerCareButton{
+  display:flex !important;
+  position:fixed !important;
+  right:20px !important;
+  bottom:20px !important;
+  z-index:99999 !important;
+  height:38px !important;
+  padding:0 14px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid rgba(var(--accent-rgb),.42) !important;
+  border-radius:12px !important;
+  background:linear-gradient(120deg,rgba(77,163,255,.30),rgba(155,109,255,.27),rgba(41,169,232,.29),rgba(255,116,23,.21)) !important;
+  color:var(--text) !important;
+  font-size:10px !important;
+  font-weight:800 !important;
+  letter-spacing:.09em !important;
+  text-transform:uppercase !important;
+  cursor:pointer !important;
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<header class="topbar">
+  <div class="top-actions">
+    <button id="themeToggle" class="small-button" type="button">
+      <span id="themeIcon">☀️</span>
+    </button>
+    <button id="adminButton" class="small-button admin-button" type="button">
+      <span class="admin-dot"></span>
+      <span id="adminText">Admin</span>
+    </button>
+  </div>
+</header>
+
+<div class="workspace">
+
+<div>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Areas</h2>
+      <p class="panel-sub">Coordinator and supervisor directory</p>
+    </div>
+
+    <div class="locked-indicator">
+      <span>🔒</span>
+      <span>Read only</span>
+    </div>
+
+    <div class="area-admin-actions">
+      <button id="addAreaButton" class="area-add" type="button">＋ Add Area</button>
+    </div>
+  </div>
+
+  <div id="results" class="results"></div>
+</section>
+
+<section id="oncallCoordinatorsPanel" class="panel oncall-coordinators-panel">
+  <button id="oncallCoordinatorsToggle" class="oncall-coordinators-title" type="button" aria-expanded="false" aria-controls="oncallCoordinatorsContent">
+    <span>On-call Coordinators</span>
+    <span class="oncall-coordinators-chevron" aria-hidden="true">⌄</span>
+  </button>
+
+  <div id="oncallCoordinatorsContent" class="oncall-coordinators-table-wrap">
+    <table id="oncallCoordinatorsTable" class="oncall-coordinators-table">
+      <tbody>
+        <tr>
+          <td data-row="0" data-col="0">Shyamoli Sanjay Bhemat</td>
+          <td data-row="0" data-col="1">Ankita Priyadarshi</td>
+          <td data-row="0" data-col="2">Shadia Sharif</td>
+          <td data-row="0" data-col="3">Allyson Bertin</td>
+        </tr>
+        <tr>
+          <td data-row="1" data-col="0">Zeinab Duale</td>
+          <td data-row="1" data-col="1">Janavi Khunti</td>
+          <td data-row="1" data-col="2">Madi Sefi</td>
+          <td data-row="1" data-col="3">Giordana Bucci</td>
+        </tr>
+        <tr>
+          <td data-row="2" data-col="0">Hazyel Ingles</td>
+          <td data-row="2" data-col="1">Tenzin Norzin</td>
+          <td data-row="2" data-col="2">Vaishali Kukkala</td>
+          <td data-row="2" data-col="3">Rushali Bandari</td>
+        </tr>
+        <tr>
+          <td data-row="3" data-col="0">Ancilla Mak</td>
+          <td data-row="3" data-col="1">Maria Jimenez</td>
+          <td data-row="3" data-col="2">Pavla Svecova</td>
+          <td data-row="3" data-col="3">Aryam Tesfamihret</td>
+        </tr>
+        <tr>
+          <td data-row="4" data-col="0">Stacy Neto</td>
+          <td data-row="4" data-col="1">Aastha Thukral</td>
+          <td data-row="4" data-col="2">Zoya Syed</td>
+          <td data-row="4" data-col="3">Andria Emerson</td>
+        </tr>
+        <tr>
+          <td data-row="5" data-col="0">Petro Kachor</td>
+          <td data-row="5" data-col="1">Jamphel Dhondup</td>
+          <td data-row="5" data-col="2">Shella Mae Garrido</td>
+          <td data-row="5" data-col="3"></td>
+        </tr>
+        <tr>
+          <td data-row="6" data-col="0">Milan Butler</td>
+          <td data-row="6" data-col="1">Varun Khosla</td>
+          <td data-row="6" data-col="2">Kevin Saji</td>
+          <td data-row="6" data-col="3"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<aside class="right-column">
+
+<section class="panel coverage-panel">
+  <div class="coverage-focus-toolbar">
+    <span id="coverageFocusStatus" class="coverage-focus-status">Standard layout</span>
+    <button id="coverageFocusToggle" class="small-button coverage-focus-button" type="button" aria-pressed="false">⛶ Maximize Coverage</button>
+  </div>
+
+  <article class="card oncall-active coverage-date-card">
+    <button id="coverageDateSelector" class="area coverage-date-area" type="button" aria-label="Select coverage date">
+      <span class="area-name">
+        <span id="coverageDateLabel">Coverage</span>
+      </span>
+    </button>
+  </article>
+
+  <div class="coverage-grid" id="coverageGrid">
+    <div class="coverage-card supervisors">
+      <button aria-controls="coverage-content-supervisors" aria-expanded="true" class="coverage-category coverage-card-toggle" type="button">
+        <span class="coverage-dot"></span>
+        Supervisors
+        <span aria-hidden="true" class="coverage-card-chevron">⌄</span>
+      </button>
+      <div class="coverage-card-content" id="coverage-content-supervisors">
+        <div class="coverage-card-content-inner">
+          <div class="coverage-supervisors" id="coverageSupervisors"></div>
+          <button class="coverage-add supervisor-add" id="addCoverageSupervisor" type="button">＋ Add Supervisor</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="coverage-card reception">
+      <button aria-controls="coverage-content-reception" aria-expanded="true" class="coverage-category coverage-card-toggle" type="button">
+        <span class="coverage-dot"></span>
+        Reception
+        <span aria-hidden="true" class="coverage-card-chevron">⌄</span>
+      </button>
+      <div class="coverage-card-content" id="coverage-content-reception">
+        <div class="coverage-card-content-inner">
+          <div class="coverage-supervisors" id="coverageReception"></div>
+          <button class="coverage-add supervisor-add" id="addCoverageReception" type="button">＋ Add Reception</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="coverage-card clinical-supervisor">
+      <button aria-controls="coverage-content-clinical-supervisor" aria-expanded="true" class="coverage-category coverage-card-toggle" type="button">
+        <span class="coverage-dot"></span>
+        Clinical Supervisor
+        <span aria-hidden="true" class="coverage-card-chevron">⌄</span>
+      </button>
+      <div class="coverage-card-content" id="coverage-content-clinical-supervisor">
+        <div class="coverage-card-content-inner">
+          <div class="coverage-supervisors" id="coverageClinicalSupervisors"></div>
+          <button class="coverage-add supervisor-add" id="addCoverageClinicalSupervisor" type="button">＋ Add Clinical Supervisor</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="coverage-card psw">
+      <button aria-controls="coverage-content-psw" aria-expanded="true" class="coverage-category coverage-card-toggle" type="button">
+        <span class="coverage-dot"></span>
+        PSW
+        <span aria-hidden="true" class="coverage-card-chevron">⌄</span>
+      </button>
+      <div class="coverage-card-content" id="coverage-content-psw">
+        <div class="coverage-card-content-inner">
+          <label class="coverage-label">Coordinator</label>
+          <div class="coverage-coordinators" id="coverageCoordinatorsPSW"></div>
+          <button class="coverage-add" data-coverage="psw" type="button">＋ Add Coordinator</button>
+          <label class="coverage-label">Notes</label>
+          <textarea class="coverage-notes" id="notesPSW" placeholder="Add notes for today…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="coverage-card nursing">
+      <button aria-controls="coverage-content-nursing" aria-expanded="true" class="coverage-category coverage-card-toggle" type="button">
+        <span class="coverage-dot"></span>
+        Nursing
+        <span aria-hidden="true" class="coverage-card-chevron">⌄</span>
+      </button>
+      <div class="coverage-card-content" id="coverage-content-nursing">
+        <div class="coverage-card-content-inner">
+          <label class="coverage-label">Coordinator</label>
+          <div class="coverage-coordinators" id="coverageCoordinatorsNursing"></div>
+          <button class="coverage-add" data-coverage="nursing" type="button">＋ Add Coordinator</button>
+          <label class="coverage-label">Notes</label>
+          <textarea class="coverage-notes" id="notesNursing" placeholder="Add notes for today…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="coverage-card intake">
+      <button aria-controls="coverage-content-intake" aria-expanded="true" class="coverage-category coverage-card-toggle" type="button">
+        <span class="coverage-dot"></span>
+        Intake
+        <span aria-hidden="true" class="coverage-card-chevron">⌄</span>
+      </button>
+      <div class="coverage-card-content" id="coverage-content-intake">
+        <div class="coverage-card-content-inner">
+          <label class="coverage-label">Coordinator</label>
+          <div class="coverage-coordinators" id="coverageCoordinatorsIntake"></div>
+          <button class="coverage-add" data-coverage="intake" type="button">＋ Add Coordinator</button>
+          <label class="coverage-label">Notes</label>
+          <textarea class="coverage-notes" id="notesIntake" placeholder="Add notes for today…"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel important-panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title important-title">
+        <span class="important-icon">!</span>
+        Important Information
+      </h2>
+      <p class="panel-sub">Daily notices and important updates</p>
+    </div>
+  </div>
+
+  <div id="importantEditorToolbar" class="important-editor-toolbar" aria-label="Important Information text formatting tools">
+    <button type="button" class="important-tool" data-command="bold" title="Bold"><strong>B</strong></button>
+    <button type="button" class="important-tool" data-command="italic" title="Italic"><em>I</em></button>
+    <button type="button" class="important-tool" data-command="underline" title="Underline"><u>U</u></button>
+    <span class="important-tool-separator"></span>
+    <select id="importantFontSize" class="important-tool-select" title="Text size" aria-label="Text size">
+      <option value="2">Small</option>
+      <option value="3" selected>Normal</option>
+      <option value="4">Large</option>
+      <option value="5">XL</option>
+    </select>
+    <label class="important-color-wrap" title="Text color" aria-label="Text color">
+      <span class="important-color-icon">A</span>
+      <input id="importantTextColor" class="important-color-input" type="color" value="#00AEBB" aria-label="Choose text color">
+    </label>
+    <span class="important-tool-separator"></span>
+    <button type="button" class="important-tool" data-command="justifyLeft" title="Align left">≡</button>
+    <button type="button" class="important-tool important-align-center" data-command="justifyCenter" title="Center">≡</button>
+    <button type="button" class="important-tool important-align-right" data-command="justifyRight" title="Align right">≡</button>
+    <span class="important-tool-separator"></span>
+    <button type="button" class="important-tool important-list-tool" data-command="insertUnorderedList" title="Bullet list">•☰</button>
+    <button type="button" class="important-tool important-list-tool" data-command="insertOrderedList" title="Numbered list">1☰</button>
+    <span class="important-tool-separator"></span>
+    <button type="button" class="important-tool important-clear-tool" data-command="removeFormat" title="Clear formatting">Tx</button>
+  </div>
+
+  <div id="importantNotes" class="important-notes important-rich-editor" contenteditable="false" role="textbox" aria-multiline="true" data-placeholder="Write an important notice for today…"></div>
+</section>
+
+<section class="panel directory-panel" id="directoryPanel">
+  <button class="directory-toggle" id="directoryToggle" type="button" aria-expanded="false">
+    <span class="directory-toggle-left">
+      <span class="directory-icon">▦</span>
+      <span>
+        <span class="directory-toggle-title">Directory</span>
+        <span class="directory-toggle-sub">Office contacts and operational directory</span>
+      </span>
+    </span>
+    <span class="directory-arrow">›</span>
+  </button>
+
+  <div class="directory-content">
+    <div class="directory-inner">
+
+      <section class="directory-section">
+        <div class="directory-section-title">Administration</div>
+        <div class="directory-table-wrap">
+          <table class="directory-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Phone</th>
+              </tr>
+            </thead>
+            <tbody id="adminDirectoryBody">
+              <tr><td>Kevin Das Neves</td><td class="role">District Director</td><td>(905)-510-5552</td></tr>
+              <tr><td>Shenxi Liu</td><td class="role">Operations Manager</td><td>(647)-453-3682</td></tr>
+              <tr><td>Erin Connolly</td><td class="role">Care &amp; Service Manager</td><td>(647)-206-1953</td></tr>
+              <tr><td>Victoria Elliott</td><td class="role">Care &amp; Service Manager</td><td>(647)-471-9564</td></tr>
+              <tr><td>Maria Solema</td><td class="role">Care &amp; Service Manager</td><td>(647)-876-8595</td></tr>
+              <tr><td>Anushka Sokhi</td><td class="role">Manager of Coordination</td><td>(647)-879-3864</td></tr>
+              <tr><td>Meghat Anderbrhan</td><td class="role">Supervisor of Coordination</td><td>(647) 572-2628</td></tr>
+              <tr><td>Aishwarya Ramaswamy</td><td class="role">Supervisor of Coordination</td><td>(519)-615-2619</td></tr>
+              <tr><td>Alisha Batra</td><td class="role">Supervisor of Coordination</td><td>(437)-438-2912</td></tr>
+              <tr><td>Rebolina Paul</td><td class="role">Supervisor of Coordination</td><td>(647)-863-4784</td></tr>
+              <tr><td>Meenakshi Sharma</td><td class="role">Supervisor of Coordination</td><td>(437)-928-2407</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="directory-admin-actions">
+          <button class="directory-add" type="button" data-directory-add="adminDirectoryBody">+ Add person</button>
+        </div>
+      </section>
+
+      <section class="directory-section">
+        <div class="directory-section-title">Admin / Reception</div>
+        <div class="directory-table-wrap">
+          <table class="directory-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="receptionDirectoryBody">
+              <tr><td>Julieta Pinera</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Doreen Sanguinetti-Harty</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Dona Alzaeim</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Neethra Vipulananandan</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Michelle Vanegas</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Ashley Akera</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Jordan Solema Path</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Jorge Antonio Rodriguez Gonzalez</td><td class="role">Customer Service Coordinator</td></tr>
+              <tr><td>Kamali Neevan Pope</td><td class="role">General Admin/Reception</td></tr>
+              <tr><td>Chemia Palmer</td><td class="role">General Admin/Reception</td></tr>
+              <tr><td>Diego Garcia Loaiza</td><td class="role">Mobility Device Mgmt Coordinator</td></tr>
+              <tr><td>George Zoric</td><td class="role">General Admin/Reception</td></tr>
+              <tr><td>Maria Pereira</td><td class="role">Data Verification Coordinator</td></tr>
+              <tr><td>Tebebe Mekuria</td><td class="role">Data Verification Coordinator</td></tr>
+              <tr><td>Sandy Arevalo</td><td class="role">Customer Care Coordinator</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="directory-admin-actions">
+          <button class="directory-add" type="button" data-directory-add="receptionDirectoryBody">+ Add person</button>
+        </div>
+      </section>
+
+      <section class="directory-section">
+        <div class="directory-section-title">HR</div>
+        <div class="directory-table-wrap">
+          <table class="directory-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="hrDirectoryBody">
+              <tr><td>Lillian Dey</td><td class="role">Onboarding &amp; Engagement Partner</td></tr>
+              <tr><td>Aiswa Chughtai</td><td class="role">Recruiter</td></tr>
+              <tr><td>Barbara Lavinsky</td><td class="role">Recruiter</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="directory-admin-actions">
+          <button class="directory-add" type="button" data-directory-add="hrDirectoryBody">+ Add person</button>
+        </div>
+      </section>
+
+      <div class="directory-bottom-grid">
+        <section class="directory-section">
+          <div class="directory-section-title">Clinical Office Supervisors</div>
+          <div class="directory-table-wrap">
+            <table class="directory-table directory-compact-table">
+              <thead><tr><th>Name</th></tr></thead>
+              <tbody id="clinicalOfficeSupervisorsOneBody">
+                <tr><td>Atiyya Mohammed</td></tr>
+                <tr><td>Chandni Patel</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="directory-admin-actions">
+            <button class="directory-add" type="button" data-directory-add="clinicalOfficeSupervisorsOneBody">+ Add person</button>
+          </div>
+        </section>
+
+        <section class="directory-section">
+          <div class="directory-section-title">Clinical Office Supervisors</div>
+          <div class="directory-table-wrap">
+            <table class="directory-table directory-compact-table">
+              <thead><tr><th>Name</th></tr></thead>
+              <tbody id="clinicalOfficeSupervisorsTwoBody">
+                <tr><td>Simran Kaur</td></tr>
+                <tr><td>Jilah Parungao</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="directory-admin-actions">
+            <button class="directory-add" type="button" data-directory-add="clinicalOfficeSupervisorsTwoBody">+ Add person</button>
+          </div>
+        </section>
+
+        <section class="directory-section">
+          <div class="directory-section-title">Clinical Educator</div>
+          <div class="directory-table-wrap">
+            <table class="directory-table directory-compact-table">
+              <thead><tr><th>Name</th></tr></thead>
+              <tbody id="clinicalEducatorBody">
+                <tr><td>Ramandeep Kaur</td></tr>
+                <tr><td>Onika Rousseau</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="directory-admin-actions">
+            <button class="directory-add" type="button" data-directory-add="clinicalEducatorBody">+ Add person</button>
+          </div>
+        </section>
+
+        <section class="directory-section directory-office-phones">
+          <div class="directory-section-title">Office Phones &amp; Fax</div>
+          <div class="directory-table-wrap">
+            <table class="directory-table directory-compact-table">
+              <thead>
+                <tr>
+                  <th>Office / Contact</th>
+                  <th>Number</th>
+                </tr>
+              </thead>
+              <tbody id="officePhonesDirectoryBody">
+                <tr><td>Paramed Downtown</td><td>416-977-5008</td></tr>
+                <tr><td>Administration Fax</td><td>(416) 977-4153</td></tr>
+                <tr><td>CSR Right Fax</td><td>(416) 977-2781</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="directory-admin-actions">
+            <button class="directory-add" type="button" data-directory-add="officePhonesDirectoryBody">+ Add contact</button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</aside>
+
+</div>
+
+</main>
+
+<div id="firebaseStatus" class="firebase-status">
+  <span class="firebase-dot"></span>
+  <span id="firebaseStatusText">Connecting…</span>
+</div>
+
+<div id="calendarOverlay" class="calendar-overlay">
+  <div class="calendar-popup">
+    <div class="calendar-head">
+      <div id="calendarMonth" class="calendar-month"></div>
+      <button id="calendarClose" class="calendar-close" type="button">×</button>
+    </div>
+    <div class="weekdays">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+    <div id="calendarDays" class="calendar-days"></div>
+  </div>
+</div>
+
+<div id="adminOverlay" class="admin-overlay">
+  <div class="admin-modal">
+    <div class="admin-modal-icon">🔐</div>
+    <h3>Administrator Access</h3>
+    <p>Enter the administrator password to enable editing of areas, supervisors, on-call information, coverage, on-call coordinators and directory information.</p>
+    <input id="adminPassword" class="admin-password" type="password" placeholder="Administrator password…" autocomplete="off">
+    <div id="adminError" class="admin-error"></div>
+    <div class="admin-actions">
+      <button id="adminCancel" class="admin-action admin-cancel" type="button">Cancel</button>
+      <button id="adminUnlock" class="admin-action admin-unlock" type="button">Unlock Editing</button>
+    </div>
+  </div>
+</div>
+
+<button id="scheduleCustomerCareButton" class="schedule-customer-care-button" type="button" title="Open Customer Care Schedule" aria-label="Open Customer Care Schedule">
+  SCHDLS
+</button>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  onSnapshot,
+  setDoc
+}
+from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  setPersistence,
+  browserLocalPersistence,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAe0TDryz5mgFNgtYrnBOetU5Mi-KZxyBg",
+  authDomain: "paramed-daily-operations.firebaseapp.com",
+  projectId: "paramed-daily-operations",
+  storageBucket: "paramed-daily-operations.firebasestorage.app",
+  messagingSenderId: "47189670335",
+  appId: "1:47189670335:web:2b5cfc1cb56ab3f8fc090a"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+setPersistence(auth, browserLocalPersistence).catch(error => {
+  console.error("Auth persistence error:", error);
+});
+
+const operationsRef = doc(db, "paramedOperations", "main");
+
+/* =========================================================
+POSTAL CODES BY AREA (FROM PDF)
+========================================================= */
+const areaPostalCodes = {
+  "TCCN1": "M1B, M1G, M1H, M1P, M1R, M1S, M1T, M1V, M1W, M2J, M2H, M2L, M2P, M3A, M3B, M3C, M4A, M4B, M4G, M4H, M4N, M4P, M4S, M4T, M4V, M4W",
+  "TCCN2": "M6E",
+  "TCCN3": "M2K, M2N, M2M, M2R, M3H, M4R, M5M, M5N, M5P, M5R, M6A, M6B, M6C",
+  "TCCS1": "M6P, Quebec Buildings, Rankin Buildings",
+  "TCCS2": "1140 Bloor West, M6H (North of Bloor)",
+  "TCCS3": "11 & 39 Winona, Melita Buildings, M6G (North of Bloor)",
+  "TCCS4": "Dowling, M6J (South of Queen), M6K",
+  "TCCS5": "M5S, MST, M4Y",
+  "TCCS6": "M6J (North of Queen)",
+  "TCCS7": "M6G (South of Bloor), M6H (South of Bloor), 72 Clinton",
+  "TCES1": "M4J, M4K, M4L, M4M, M5A",
+  "TCES2": "M1C, M1E, M1J, M1K, M1L, M1N, M1M, M4C, M4E, M4X, M5B, M5C, M5E, M5J, M5G, M5H, M5K, M5L, M5V, M5X, M5W, Southport Buildings (Do not accept Island clients M5J & some of M5V)",
+  "TCW1": "M6R, M6S",
+  "TCW2": "M8X, M6N",
+  "TCW3": "M8V, M8W, M8Y",
+  "TCW4": "M6M, M6L, M9N, M9P, M9R, M9W, M9C, M9B, M9A, M3S, M8Z, M9M, M9V, M9L, M3L, M3K, M3J, M3N, M3M",
+  "OT": "All of OT for TC HCCSS",
+  "NUR GR 11": "M4X, M4Y, M5B, M5E, M5G, M5H, M5J, M5S, MST, M5V, M5X, M6J (Do not accept Island clients M5J & some of M5V)",
+  "NUR GR 12": "M6C, M6G, M6H, M6K, M6R",
+  "NUR GR 13": "M1L, M1N, M4C, M4E, M4H, M4J, M4K, M4L, M4M, M5A, M6M, M6N, M6S, M8X, M8V, M8W, M8Y, M8Z, M9A, M6E, M6P",
+  "NUR GR 14": "M2L, M3C, M4A, M4B, M4G, M4N, M4P, M4R, M4S, M4T, M4V, M4W, M5M, M5N, M5P, M5R, M6A, M6B",
+  "NUR GR 15": "TCEN1 EXP Toronto East",
+  "Clinic": "Store Front Clinic"
+};
+
+const openPostalCodes = new Set();
+
+/* =========================================================
+AREA DATA
+========================================================= */
+const data = [
+  ["TCCN1", "Midtown North", "Kenil Kota", "Faina Brodsky", "437-343-7346"],
+  ["TCCN2", "Eglinton & Dufferin", "Chaitali Patel", "Sarah Ramsawack", "437-349-6035"],
+  ["TCCN3", "Midtown", "Rahwa Demoz", "Coverage: Faina Brodsky", "437-343-7346"],
+  ["TCCS1", "High Park North", "Joan Brown", "Nafis Siddiqui", "416-305-6244"],
+  ["TCCS2", "Dovercourt", "Kaial Patel", "Andrea Pilapil", "416-797-0815"],
+  ["TCCS3", "Christie Pits", "Aaron Claudius", "Irina Sharipova", "437-343-4096"],
+  ["TCCS4", "Liberty Village", "Shupom Rayhan", "Megan Chan", "437-344-7678"],
+  ["TCCS5", "University", "Promise Okamayin", "Coverage: Megan Chan", "437-344-7678"],
+  ["TCCS6", "Trinity Bellwoods", "Trisha Servidad", "Tashi Nelson", "437-341-5625"],
+  ["TCCS7", "Dufferin Grove", "Greeva Mehta", "Kyra Bano", "647-876-7130"],
+  ["TCES1", "East York", "Lani Zulueta", "Marcelli Ramadas", "437-684-2063"],
+  ["TCES2", "Downtown", "Kathy Liu", "Vydel Bongalon", "437-341-1621"],
+  ["TCW1", "High Park", "Nada Blagojevic", "Coverage: Simone Addo", "647-876-8454"],
+  ["TCW2", "Rockcliffe-Smythe", "Coverage: Madi Sefi", "Halyna Kupetska", "437-848-1263"],
+  ["TCW3", "South Etobicoke", "Coverage: Priyanga Ilango", "Simone Addo", "647-876-8454"],
+  ["TCW4", "Etobicoke", "Glenn Trotman", "Shania Campbell", "416-554-2171"],
+  ["OT", "OT", "Marianne Duque", "Erin / Victoria / Maria", ""],
+  ["NUR GR 11", "EXP Downtown Central", "Mark Bernales", "Yazmina Sosa", "647-883-9736"],
+  ["NUR GR 12", "EXP Downtown West", "Andria Emerson", "Preyansh Kapadiya", "437-343-0336"],
+  ["NUR GR 13", "EXP Toronto West", "Einas Elmady", "Latoya Frazer", "416-898-2070"],
+  ["NUR GR 14", "EXP York", "Rajeevan Kulendran", "Anabelle Ancheta Raras", "437-341-5623"],
+  ["NUR GR 15", "EXP Toronto East", "Margaret Seupersad", "Rodas Weldehaymanot", "647-458-6091"],
+  ["Clinic", "Clinic", "Jazzon Villabroza", "Latoya Frazer", "416-898-2070"]
+];
+
+const defaultOnCallCoordinators = [
+  ["Shyamoli Sanjay Bhemat", "Ankita Priyadarshi", "Shadia Sharif", "Allyson Bertin"],
+  ["Zeinab Duale", "Janavi Khunti", "Madi Sefi", "Giordana Bucci"],
+  ["Hazyel Ingles", "Tenzin Norzin", "Vaishali Kukkala", "Rushali Bandari"],
+  ["Ancilla Mak", "Maria Jimenez", "Pavla Svecova", "Aryam Tesfamihret"],
+  ["Stacy Neto", "Aastha Thukral", "Zoya Syed", "Andria Emerson"],
+  ["Petro Kachor", "Jamphel Dhondup", "Shella Mae Garrido", ""],
+  ["Milan Butler", "Varun Khosla", "Kevin Saji", ""]
+];
+
+function localGet(key, fallback){
+  try{
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  }catch(e){
+    return fallback;
+  }
+}
+
+function localSet(key, value){
+  try{
+    localStorage.setItem(key, JSON.stringify(value));
+  }catch(e){}
+}
+
+function getCoverageDateKey(date){
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function createEmptyCoverageDay(){
+  return {
+    psw: { coordinators: [], notes: "" },
+    nursing: { coordinators: [], notes: "" },
+    intake: { coordinators: [], notes: "" },
+    supervisors: [],
+    reception: [],
+    clinicalSupervisors: []
+  };
+}
+
+let onCallData = localGet("paramedOnCall", {});
+let customData = localGet("paramedAreaEdits", {});
+let customAreas = localGet("paramedCustomAreas", []);
+if(!Array.isArray(customAreas)) customAreas = [];
+let areaOrder = localGet("paramedAreaOrder", []);
+if(!Array.isArray(areaOrder)) areaOrder = [];
+
+let coverageData = localGet("paramedCoverage", {});
+if(!coverageData || typeof coverageData !== "object" || Array.isArray(coverageData)){
+  coverageData = {};
+}
+
+let importantNotes = localStorage.getItem("paramedImportantNotes") || "";
+let onCallCoordinators = localGet("paramedOnCallCoordinators", defaultOnCallCoordinators);
+
+const initialDirectoryData = {
+  "adminDirectoryBody": [
+    ["Kevin Das Neves", "District Director", "(905)-510-5552"],
+    ["Shenxi Liu", "Operations Manager", "(647)-453-3682"],
+    ["Erin Connolly", "Care & Service Manager", "(647)-206-1953"],
+    ["Victoria Elliott", "Care & Service Manager", "(647)-471-9564"],
+    ["Maria Solema", "Care & Service Manager", "(647)-876-8595"],
+    ["Anushka Sokhi", "Manager of Coordination", "(647)-879-3864"],
+    ["Meghat Anderbrhan", "Supervisor of Coordination", "(647) 572-2628"],
+    ["Aishwarya Ramaswamy", "Supervisor of Coordination", "(519)-615-2619"],
+    ["Alisha Batra", "Supervisor of Coordination", "(437)-438-2912"],
+    ["Rebolina Paul", "Supervisor of Coordination", "(647)-863-4784"],
+    ["Meenakshi Sharma", "Supervisor of Coordination", "(437)-928-2407"]
+  ],
+  "receptionDirectoryBody": [
+    ["Julieta Pinera", "Customer Service Coordinator"],
+    ["Doreen Sanguinetti-Harty", "Customer Service Coordinator"],
+    ["Dona Alzaeim", "Customer Service Coordinator"],
+    ["Neethra Vipulananandan", "Customer Service Coordinator"],
+    ["Michelle Vanegas", "Customer Service Coordinator"],
+    ["Ashley Akera", "Customer Service Coordinator"],
+    ["Jordan Solema Path", "Customer Service Coordinator"],
+    ["Jorge Antonio Rodriguez Gonzalez", "Customer Service Coordinator"],
+    ["Kamali Neevan Pope", "General Admin/Reception"],
+    ["Chemia Palmer", "General Admin/Reception"],
+    ["Diego Garcia Loaiza", "Mobility Device Mgmt Coordinator"],
+    ["George Zoric", "General Admin/Reception"],
+    ["Maria Pereira", "Data Verification Coordinator"],
+    ["Tebebe Mekuria", "Data Verification Coordinator"],
+    ["Sandy Arevalo", "Customer Care Coordinator"]
+  ],
+  "hrDirectoryBody": [
+    ["Lillian Dey", "Onboarding & Engagement Partner"],
+    ["Aiswa Chughtai", "Recruiter"],
+    ["Barbara Lavinsky", "Recruiter"]
+  ],
+  "clinicalOfficeSupervisorsOneBody": [
+    ["Atiyya Mohammed"],
+    ["Chandni Patel"]
+  ],
+  "clinicalOfficeSupervisorsTwoBody": [
+    ["Simran Kaur"],
+    ["Jilah Parungao"]
+  ],
+  "clinicalEducatorBody": [
+    ["Ramandeep Kaur"],
+    ["Onika Rousseau"]
+  ],
+  "officePhonesDirectoryBody": [
+    ["Paramed Downtown", "416-977-5008"],
+    ["Administration Fax", "(416) 977-4153"],
+    ["CSR Right Fax", "(416) 977-2781"]
+  ]
+};
+
+const directoryTableOrder = [
+  "adminDirectoryBody",
+  "receptionDirectoryBody",
+  "hrDirectoryBody",
+  "clinicalOfficeSupervisorsOneBody",
+  "clinicalOfficeSupervisorsTwoBody",
+  "clinicalEducatorBody",
+  "officePhonesDirectoryBody"
+];
+
+function normalizeDirectoryData(source){
+  const result = {};
+  directoryTableOrder.forEach(tbodyId => {
+    const fallback = initialDirectoryData[tbodyId] || [];
+    const incoming = source && Array.isArray(source[tbodyId]) ? source[tbodyId] : fallback;
+    result[tbodyId] = incoming.map(row => Array.isArray(row) ? row.map(v => String(v ?? "")) : []);
+  });
+  return result;
+}
+
+let directoryData = normalizeDirectoryData(localGet("paramedDirectoryData", null));
+
+let selectedDate = new Date();
+let calendarView = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+let coverageMode = getCoverageDateKey(selectedDate);
+
+/* =========================================================
+END-OF-DAY / NEW-DAY RESET & HISTORY PRESERVATION
+========================================================= */
+const LAST_ACTIVE_DAY_KEY = "paramedLastActiveDay";
+
+function resetDailyEditableFieldsForNewDay(dayKey){
+  if(!coverageData[dayKey]){
+    coverageData[dayKey] = createEmptyCoverageDay();
+  }
+  onCallData = {};
+  importantNotes = "";
+  localStorage.setItem(LAST_ACTIVE_DAY_KEY, dayKey);
+}
+
+function checkAndHandleDayRollover(targetDate = new Date()){
+  const targetKey = getCoverageDateKey(targetDate);
+  const lastDayKey = localStorage.getItem(LAST_ACTIVE_DAY_KEY);
+
+  if(!lastDayKey){
+    localStorage.setItem(LAST_ACTIVE_DAY_KEY, targetKey);
+    if(!coverageData[targetKey]){
+      coverageData[targetKey] = createEmptyCoverageDay();
+    }
+    return false;
+  }
+
+  if(lastDayKey !== targetKey){
+    if(!coverageData[lastDayKey]){
+      coverageData[lastDayKey] = createEmptyCoverageDay();
+    }
+    resetDailyEditableFieldsForNewDay(targetKey);
+    saveState();
+    return true;
+  }
+
+  if(!coverageData[targetKey]){
+    coverageData[targetKey] = createEmptyCoverageDay();
+  }
+  return false;
+}
+
+checkAndHandleDayRollover(selectedDate);
+
+setInterval(() => {
+  const now = new Date();
+  const nowKey = getCoverageDateKey(now);
+  const storedKey = localStorage.getItem(LAST_ACTIVE_DAY_KEY);
+  if(storedKey && storedKey !== nowKey){
+    selectedDate = now;
+    calendarView = new Date(now.getFullYear(), now.getMonth(), 1);
+    coverageMode = nowKey;
+    resetDailyEditableFieldsForNewDay(nowKey);
+    saveState();
+    updateCoverageMonthTitle();
+    renderCoverage();
+    render();
+    refreshEditableFields();
+    renderCalendar();
+  }
+}, 60000);
+
+/* =========================================================
+COVERAGE NORMALIZATION & HELPERS
+========================================================= */
+function normalizeCoverageData(){
+  if(!coverageData || typeof coverageData !== "object" || Array.isArray(coverageData)){
+    coverageData = {};
+  }
+
+  Object.keys(coverageData).forEach(key => {
+    if(key === "weekday" || key === "weekend" || key === "psw" || key === "nursing" || key === "intake"){
+      delete coverageData[key];
+      return;
+    }
+    const day = coverageData[key];
+    if(!day || typeof day !== "object" || Array.isArray(day)){
+      coverageData[key] = createEmptyCoverageDay();
+      return;
+    }
+    ["psw", "nursing", "intake"].forEach(sec => {
+      if(!day[sec] || typeof day[sec] !== "object" || Array.isArray(day[sec])){
+        day[sec] = { coordinators: [], notes: "" };
+      }
+      if(!Array.isArray(day[sec].coordinators)){
+        day[sec].coordinators = [];
+      }
+      day[sec].coordinators = day[sec].coordinators.map(v => String(v ?? ""));
+      day[sec].notes = typeof day[sec].notes === "string" ? day[sec].notes : "";
+    });
+    ["supervisors", "reception", "clinicalSupervisors"].forEach(listKey => {
+      if(!Array.isArray(day[listKey])){
+        day[listKey] = [];
+      }
+      day[listKey] = day[listKey]
+        .filter(item => item && typeof item === "object" && !Array.isArray(item))
+        .map(item => ({
+          name: String(item.name ?? ""),
+          schedule: String(item.schedule ?? "")
+        }));
+    });
+  });
+}
+
+function ensureCoverageDate(){
+  normalizeCoverageData();
+  coverageMode = getCoverageDateKey(selectedDate);
+  if(!coverageData[coverageMode]){
+    coverageData[coverageMode] = createEmptyCoverageDay();
+  }
+  return coverageData[coverageMode];
+}
+
+function escapeHTML(value){
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+/* =========================================================
+FIREBASE SYNC
+========================================================= */
+const firebaseStatus = document.getElementById("firebaseStatus");
+const firebaseStatusText = document.getElementById("firebaseStatusText");
+
+function setFirebaseStatus(state, text){
+  firebaseStatus.classList.remove("connected", "saving", "saved", "error");
+  if(state) firebaseStatus.classList.add(state);
+  firebaseStatusText.textContent = text;
+}
+
+function getFirebaseOnCallCoordinators(){
+  const result = {};
+  if(!Array.isArray(onCallCoordinators)) return result;
+  onCallCoordinators.forEach((row, rIdx) => {
+    if(!Array.isArray(row)) return;
+    result[rIdx] = {};
+    row.forEach((val, cIdx) => {
+      result[rIdx][cIdx] = String(val ?? "");
+    });
+  });
+  return result;
+}
+
+function getFirebaseCustomAreas(){
+  const result = {};
+  if(!Array.isArray(customAreas)) return result;
+  customAreas.forEach((area, idx) => {
+    if(!Array.isArray(area)) return;
+    result[idx] = {
+      code: String(area[0] ?? ""),
+      area: String(area[1] ?? ""),
+      coordinator: String(area[2] ?? ""),
+      supervisor: String(area[3] ?? ""),
+      phone: String(area[4] ?? "")
+    };
+  });
+  return result;
+}
+
+function parseFirebaseCustomAreas(value){
+  if(Array.isArray(value)){
+    return value.filter(Array.isArray).map(a => [
+      String(a[0] ?? ""), String(a[1] ?? ""), String(a[2] ?? ""), String(a[3] ?? ""), String(a[4] ?? "")
+    ]);
+  }
+  if(!value || typeof value !== "object") return [];
+  return Object.keys(value)
+    .sort((a,b) => Number(a) - Number(b))
+    .map(k => value[k])
+    .filter(a => a && typeof a === "object")
+    .map(a => [
+      String(a.code ?? a[0] ?? ""),
+      String(a.area ?? a[1] ?? ""),
+      String(a.coordinator ?? a[2] ?? ""),
+      String(a.supervisor ?? a[3] ?? ""),
+      String(a.phone ?? a[4] ?? "")
+    ])
+    .filter(a => a[0] || a[1]);
+}
+
+function getFirebaseDirectoryData(){
+  const safe = {};
+  directoryTableOrder.forEach(tbodyId => {
+    const rows = Array.isArray(directoryData[tbodyId]) ? directoryData[tbodyId] : [];
+    safe[tbodyId] = rows.map(row => ({
+      cells: Array.isArray(row) ? row.map(v => String(v ?? "")) : []
+    }));
+  });
+  return safe;
+}
+
+function parseFirebaseDirectoryData(source){
+  const parsed = {};
+  directoryTableOrder.forEach(tbodyId => {
+    const fallback = initialDirectoryData[tbodyId] || [];
+    const incoming = source && Array.isArray(source[tbodyId]) ? source[tbodyId] : null;
+    if(!incoming){
+      parsed[tbodyId] = fallback.map(r => [...r]);
+      return;
+    }
+    parsed[tbodyId] = incoming.map(item => {
+      if(item && typeof item === "object" && Array.isArray(item.cells)){
+        return item.cells.map(v => String(v ?? ""));
+      }
+      if(Array.isArray(item)){
+        return item.map(v => String(v ?? ""));
+      }
+      return [];
+    });
+  });
+  return parsed;
+}
+
+function getFirebasePayload(){
+  return {
+    onCallData,
+    customData,
+    customAreas: getFirebaseCustomAreas(),
+    areaOrder,
+    coverageData,
+    importantNotes,
+    onCallCoordinators: getFirebaseOnCallCoordinators(),
+    directoryData: getFirebaseDirectoryData(),
+    activeDayKey: localStorage.getItem(LAST_ACTIVE_DAY_KEY) || getCoverageDateKey(new Date()),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+let adminMode = false;
+let saveTimer = null;
+let firstFirebaseLoad = true;
+let localSavePending = false;
+
+async function saveToFirebase(){
+  if(!adminMode) return;
+  if(!auth.currentUser){
+    setFirebaseStatus("error", "Not authenticated");
+    return;
+  }
+  setFirebaseStatus("saving", "Saving…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try{
+      await setDoc(operationsRef, getFirebasePayload());
+      localSavePending = false;
+      setFirebaseStatus("saved", "Saved ✓");
+      setTimeout(() => setFirebaseStatus("connected", "Connected"), 1200);
+    }catch(error){
+      console.error("Firebase save error:", error);
+      setFirebaseStatus("error", "Save failed: " + (error.code || error.message || "Unknown error"));
+    }
+  }, 250);
+}
+
+function saveLocalOnly(){
+  localSet("paramedOnCall", onCallData);
+  localSet("paramedAreaEdits", customData);
+  localSet("paramedCustomAreas", customAreas);
+  localSet("paramedAreaOrder", areaOrder);
+  localSet("paramedCoverage", coverageData);
+  localStorage.setItem("paramedImportantNotes", importantNotes);
+  localSet("paramedOnCallCoordinators", onCallCoordinators);
+  localSet("paramedDirectoryData", directoryData);
+}
+
+function saveState(){
+  localSavePending = true;
+  saveLocalOnly();
+  saveToFirebase();
+}
+
+function isCoverageEditing(){
+  const active = document.activeElement;
+  return Boolean(
+    adminMode &&
+    active &&
+    document.getElementById("coverageGrid")?.contains(active) &&
+    (active.matches("input,textarea") || active.isContentEditable)
+  );
+}
+
+function isDirectoryEditing(){
+  const active = document.activeElement;
+  return Boolean(
+    adminMode &&
+    active &&
+    active.closest(".directory-panel") &&
+    active.matches(".directory-edit")
+  );
+}
+
+onSnapshot(operationsRef, snapshot => {
+  if(snapshot.exists()){
+    const remote = snapshot.data();
+    const coverageEditing = isCoverageEditing();
+    const directoryEditing = isDirectoryEditing();
+
+    if(remote.onCallData && typeof remote.onCallData === "object"){
+      onCallData = remote.onCallData;
+    }
+    if(remote.customData && typeof remote.customData === "object" && (!localSavePending || firstFirebaseLoad)){
+      customData = remote.customData;
+    }
+    if(remote.customAreas && (!localSavePending || firstFirebaseLoad)){
+      customAreas = parseFirebaseCustomAreas(remote.customAreas);
+    }
+    if(Array.isArray(remote.areaOrder) && (!localSavePending || firstFirebaseLoad)){
+      areaOrder = remote.areaOrder.map(c => String(c ?? "")).filter(Boolean);
+    }
+    if(remote.coverageData && typeof remote.coverageData === "object" && (!coverageEditing || firstFirebaseLoad)){
+      coverageData = remote.coverageData;
+      normalizeCoverageData();
+    }
+    if(typeof remote.importantNotes === "string"){
+      importantNotes = remote.importantNotes;
+    }
+    if(remote.onCallCoordinators && typeof remote.onCallCoordinators === "object"){
+      onCallCoordinators = Object.keys(remote.onCallCoordinators)
+        .sort((a,b) => Number(a) - Number(b))
+        .map(rKey => {
+          const row = remote.onCallCoordinators[rKey];
+          if(!row || typeof row !== "object") return [];
+          return Object.keys(row)
+            .sort((a,b) => Number(a) - Number(b))
+            .map(cKey => String(row[cKey] ?? ""));
+        });
+    }
+    if(remote.directoryData && typeof remote.directoryData === "object" && (!directoryEditing || firstFirebaseLoad)){
+      directoryData = parseFirebaseDirectoryData(remote.directoryData);
+    }
+
+    checkAndHandleDayRollover(selectedDate);
+    saveLocalOnly();
+
+    if(!coverageEditing && (!adminMode || !localSavePending || firstFirebaseLoad)){
+      refreshAllUI();
+    }
+  }else if(firstFirebaseLoad && adminMode && auth.currentUser){
+    saveToFirebase();
+  }
+
+  firstFirebaseLoad = false;
+  setFirebaseStatus("connected", "Connected");
+}, error => {
+  console.error("Firebase listener error:", error);
+  setFirebaseStatus("error", "Offline");
+});
+
+/* =========================================================
+THEME & COVERAGE FOCUS
+========================================================= */
+let savedTheme = localStorage.getItem("paramedTheme");
+if(!savedTheme){
+  savedTheme = window.matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light";
+}
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+
+function applyTheme(){
+  document.body.classList.toggle("dark", savedTheme === "dark");
+  themeIcon.textContent = savedTheme === "dark" ? "🌙" : "☀️";
+}
+
+themeToggle.addEventListener("click", () => {
+  savedTheme = savedTheme === "dark" ? "light" : "dark";
+  localStorage.setItem("paramedTheme", savedTheme);
+  applyTheme();
+});
+applyTheme();
+
+const coverageFocusToggle = document.getElementById("coverageFocusToggle");
+const coverageFocusStatus = document.getElementById("coverageFocusStatus");
+
+function setCoverageFocus(enabled, { remember = false } = {}){
+  document.body.classList.toggle("coverage-focus", enabled);
+  if(coverageFocusToggle){
+    coverageFocusToggle.setAttribute("aria-pressed", String(enabled));
+    coverageFocusToggle.textContent = enabled ? "↙ Restore Layout" : "⛶ Maximize Coverage";
+  }
+  if(coverageFocusStatus){
+    coverageFocusStatus.textContent = enabled ? "Evening Coverage · Active" : "Standard layout";
+  }
+  if(remember){
+    const dayKey = getCoverageDateKey(new Date());
+    localStorage.setItem(`paramedCoverageFocusChoice:${dayKey}`, enabled ? "focus" : "normal");
+  }
+}
+
+function applyScheduledCoverageFocus(){
+  const now = new Date();
+  const dayKey = getCoverageDateKey(now);
+  const savedChoice = localStorage.getItem(`paramedCoverageFocusChoice:${dayKey}`);
+  if(savedChoice === "focus") return setCoverageFocus(true);
+  if(savedChoice === "normal") return setCoverageFocus(false);
+  setCoverageFocus(now.getHours() >= 16);
+}
+
+coverageFocusToggle?.addEventListener("click", () => {
+  setCoverageFocus(!document.body.classList.contains("coverage-focus"), { remember: true });
+});
+applyScheduledCoverageFocus();
+setInterval(applyScheduledCoverageFocus, 30000);
+
+/* =========================================================
+PANELS & ADMIN AUTH
+========================================================= */
+const directoryPanel = document.getElementById("directoryPanel");
+const directoryToggle = document.getElementById("directoryToggle");
+directoryToggle.addEventListener("click", () => {
+  const open = directoryPanel.classList.toggle("open");
+  directoryToggle.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+const oncallCoordinatorsPanel = document.getElementById("oncallCoordinatorsPanel");
+const oncallCoordinatorsToggle = document.getElementById("oncallCoordinatorsToggle");
+oncallCoordinatorsToggle.addEventListener("click", () => {
+  const open = oncallCoordinatorsPanel.classList.toggle("open");
+  oncallCoordinatorsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+const adminButton = document.getElementById("adminButton");
+const adminText = document.getElementById("adminText");
+const adminOverlay = document.getElementById("adminOverlay");
+const adminPassword = document.getElementById("adminPassword");
+const adminError = document.getElementById("adminError");
+
+function updateAdminUI(){
+  document.body.classList.toggle("admin-mode", adminMode);
+  adminButton.classList.toggle("active", adminMode);
+  adminText.textContent = adminMode ? "ADMIN MODE" : "Admin";
+  render();
+  refreshEditableFields();
+  renderDirectory();
+  renderOnCallCoordinators();
+}
+
+function openAdmin(){
+  if(adminMode){
+    signOut(auth).catch(err => console.error("Admin sign out error:", err));
+    return;
+  }
+  adminPassword.value = "";
+  adminError.textContent = "";
+  adminOverlay.classList.add("show");
+  setTimeout(() => adminPassword.focus(), 100);
+}
+
+function closeAdmin(){
+  adminOverlay.classList.remove("show");
+}
+
+async function unlockAdmin(){
+  const email = prompt("Administrator email:");
+  if(!email) return;
+  const password = adminPassword.value;
+  if(!password){
+    adminError.textContent = "Enter your password.";
+    return;
+  }
+  try{
+    await signInWithEmailAndPassword(auth, email, password);
+    closeAdmin();
+  }catch(error){
+    console.error("Admin login error:", error);
+    adminError.textContent = "Invalid administrator credentials.";
+    adminPassword.select();
+  }
+}
+
+onAuthStateChanged(auth, user => {
+  adminMode = Boolean(user);
+  updateAdminUI();
+});
+
+adminButton.addEventListener("click", openAdmin);
+document.getElementById("adminCancel").addEventListener("click", closeAdmin);
+document.getElementById("adminUnlock").addEventListener("click", unlockAdmin);
+adminPassword.addEventListener("keydown", e => {
+  if(e.key === "Enter") unlockAdmin();
+  if(e.key === "Escape") closeAdmin();
+});
+adminOverlay.addEventListener("click", e => {
+  if(e.target === adminOverlay) closeAdmin();
+});
+
+document.getElementById("scheduleCustomerCareButton")?.addEventListener("click", () => {
+  window.location.href = "https://aentxoniovfx-byte.github.io/Schedule/";
+});
+
+/* =========================================================
+AREAS & POSTAL CODES DRAWER
+========================================================= */
+function getAreaData(d){
+  const code = d[0];
+  const edits = customData[code] || {};
+  return {
+    code,
+    area: edits.area ?? d[1],
+    coordinator: edits.coordinator ?? d[2],
+    supervisor: edits.supervisor ?? d[3],
+    coordinator2: code === "OT" ? (edits.coordinator2 ?? d[5] ?? "") : "",
+    phone: edits.phone ?? d[4]
+  };
+}
+
+function saveAreaEdit(code, field, value){
+  if(!adminMode) return;
+  if(!customData[code]) customData[code] = {};
+  customData[code][field] = value;
+  saveState();
+}
+
+function saveOnCall(code, value){
+  if(!adminMode) return;
+  value = value.trim();
+  if(value) onCallData[code] = value;
+  else delete onCallData[code];
+  saveState();
+}
+
+function getOrderedAreas(){
+  const allAreas = [...data, ...customAreas];
+  const areaByCode = new Map(allAreas.map(a => [String(a?.[0] ?? ""), a]));
+  const ordered = [];
+  const included = new Set();
+
+  areaOrder.forEach(code => {
+    const norm = String(code ?? "");
+    const area = areaByCode.get(norm);
+    if(area && !included.has(norm)){
+      ordered.push(area);
+      included.add(norm);
+    }
+  });
+
+  allAreas.forEach(area => {
+    const code = String(area?.[0] ?? "");
+    if(!included.has(code)){
+      ordered.push(area);
+      included.add(code);
+    }
+  });
+
+  return ordered;
+}
+
+function addArea(){
+  if(!adminMode) return;
+  const codeInput = prompt("Area code (example: TCCN4):");
+  if(codeInput === null) return;
+  const code = codeInput.trim();
+  if(!code) return alert("Enter an area code.");
+
+  const exists = [...data, ...customAreas].some(
+    item => String(item?.[0] ?? "").trim().toLowerCase() === code.toLowerCase()
+  );
+  if(exists) return alert("That area code already exists.");
+
+  const areaInput = prompt("Area name:");
+  if(areaInput === null) return;
+  const area = areaInput.trim();
+  if(!area) return alert("Enter an area name.");
+
+  customAreas.push([code, area, "", "", ""]);
+  areaOrder = getOrderedAreas().map(item => String(item[0] ?? ""));
+  saveState();
+  render();
+
+  requestAnimationFrame(() => {
+    const card = Array.from(document.querySelectorAll("#results .card")).find(item => item.dataset.code === code);
+    if(!card) return;
+    card.classList.add("open");
+    card.querySelector(".area")?.setAttribute("aria-expanded", "true");
+    card.querySelector('.area-edit[data-field="coordinator"]')?.focus();
+  });
+}
+
+function render(){
+  const el = document.getElementById("results");
+  const allAreas = getOrderedAreas();
+
+  if(!allAreas.length){
+    el.innerHTML = `<div class="empty">No areas available.</div>`;
+    return;
+  }
+
+  el.innerHTML = allAreas.map(original => {
+    const d = getAreaData(original);
+    const code = d.code;
+    const onCall = onCallData[code] || "";
+    const postalText = areaPostalCodes[code] || "No postal codes listed";
+    const isPostalOpen = openPostalCodes.has(code);
+
+    return `
+      <article
+        class="card ${onCall ? "oncall-active" : ""} ${isPostalOpen ? "postal-open" : ""}"
+        data-code="${escapeHTML(code)}">
+
+        <div
+          class="area"
+          role="button"
+          tabindex="0"
+          aria-expanded="false">
+
+          <span class="area-name">
+            <span class="area-indicator"></span>
+            <span>
+              ${
+                adminMode
+                  ? `<input
+                      class="area-title-edit"
+                      data-code="${escapeHTML(code)}"
+                      data-field="area"
+                      value="${escapeHTML(d.area)}"
+                      aria-label="Area name"
+                      autocomplete="off">`
+                  : escapeHTML(d.area)
+              }
+
+              <button
+                type="button"
+                class="code-btn"
+                data-postal-toggle="${escapeHTML(code)}"
+                aria-expanded="${isPostalOpen ? "true" : "false"}"
+                title="View postal codes for ${escapeHTML(code)}">
+                · ${escapeHTML(code)}
+              </button>
+            </span>
+          </span>
+
+          ${
+            adminMode
+              ? `<span class="area-drag-handle" title="Drag to reorder" aria-label="Drag to reorder">⋮⋮</span>`
+              : ""
+          }
+
+          <span class="area-oncall-preview" data-oncall-preview="${escapeHTML(code)}">
+            ${escapeHTML(onCall)}
+          </span>
+        </div>
+
+        <div class="details-wrapper">
+          <div class="details">
+            <div class="info">
+              <div style="width:100%">
+                <div class="label">${code === "OT" ? "Coordinators" : "Coordinator"}</div>
+                ${
+                  adminMode
+                    ? `<input class="edit-input area-edit" data-code="${escapeHTML(code)}" data-field="coordinator" value="${escapeHTML(d.coordinator)}" autocomplete="off">`
+                    : `<div class="person">${escapeHTML(d.coordinator)}</div>`
+                }
+                ${
+                  code === "OT"
+                    ? `<div style="margin-top:8px">
+                        ${
+                          adminMode
+                            ? `<input class="edit-input area-edit" data-code="${escapeHTML(code)}" data-field="coordinator2" value="${escapeHTML(d.coordinator2)}" autocomplete="off">`
+                            : `<div class="person">${escapeHTML(d.coordinator2)}</div>`
+                        }
+                      </div>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="info">
+              <div style="width:100%">
+                <div class="label">Supervisor</div>
+                ${
+                  adminMode
+                    ? `<input class="edit-input area-edit" data-code="${escapeHTML(code)}" data-field="supervisor" value="${escapeHTML(d.supervisor)}" autocomplete="off">`
+                    : `<div style="display:flex;align-items:center">
+                        <button class="supervisor" type="button" data-code="${escapeHTML(code)}">${escapeHTML(d.supervisor)}</button>
+                        ${
+                          d.phone
+                            ? `<div class="phone" id="phone-${escapeHTML(code).replace(/\s/g,"-")}">
+                                <a href="tel:${d.phone.replace(/[^0-9+]/g,"")}">${escapeHTML(d.phone)}</a>
+                              </div>`
+                            : ""
+                        }
+                      </div>`
+                }
+              </div>
+            </div>
+
+            ${
+              adminMode
+                ? `<div class="info">
+                    <div style="width:100%">
+                      <div class="label">Supervisor Phone</div>
+                      <input class="edit-input area-edit" data-code="${escapeHTML(code)}" data-field="phone" value="${escapeHTML(d.phone)}" placeholder="Phone…" autocomplete="off">
+                    </div>
+                  </div>`
+                : ""
+            }
+
+            <div class="oncall-cell">
+              <div style="width:100%">
+                <div class="oncall-label">
+                  <span class="oncall-status"></span>
+                  On Call
+                </div>
+                ${
+                  adminMode
+                    ? `<input class="oncall-input" data-code="${escapeHTML(code)}" value="${escapeHTML(onCall)}" placeholder="Enter name…" autocomplete="off">`
+                    : `<div class="person">${onCall ? escapeHTML(onCall) : "No on-call coverage"}</div>`
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="postal-drawer">
+          <div class="postal-drawer-inner">
+            <div class="postal-content">
+              <span class="postal-label">Postal Codes · ${escapeHTML(code)}</span>
+              ${escapeHTML(postalText)}
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  el.querySelectorAll("[data-postal-toggle]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const areaCode = btn.dataset.postalToggle;
+      const card = btn.closest(".card");
+      if(openPostalCodes.has(areaCode)){
+        openPostalCodes.delete(areaCode);
+        card.classList.remove("postal-open");
+        btn.setAttribute("aria-expanded", "false");
+      }else{
+        openPostalCodes.add(areaCode);
+        card.classList.add("postal-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  el.querySelectorAll(".area").forEach(area => {
+    area.addEventListener("click", e => {
+      if(e.target.closest(".area-title-edit, .area-drag-handle, .code-btn")){
+        return;
+      }
+      e.stopPropagation();
+      const card = area.closest(".card");
+      const wasOpen = card.classList.contains("open");
+
+      el.querySelectorAll(".card.open").forEach(other => {
+        other.classList.remove("open");
+        other.querySelector(".area")?.setAttribute("aria-expanded", "false");
+      });
+
+      if(!wasOpen){
+        card.classList.add("open");
+        area.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    area.addEventListener("keydown", e => {
+      if((e.key === "Enter" || e.key === " ") && e.target === area){
+        e.preventDefault();
+        area.click();
+      }
+    });
+  });
+
+  el.querySelectorAll(".supervisor").forEach(button => {
+    button.addEventListener("click", e => {
+      e.stopPropagation();
+      const phone = document.getElementById("phone-" + button.dataset.code.replace(/\s/g,"-"));
+      if(phone) phone.classList.toggle("show");
+    });
+  });
+
+  el.querySelectorAll(".area-edit, .area-title-edit").forEach(input => {
+    input.addEventListener("click", e => e.stopPropagation());
+    input.addEventListener("keydown", e => e.stopPropagation());
+    input.addEventListener("input", () => {
+      saveAreaEdit(input.dataset.code, input.dataset.field, input.value);
+    });
+  });
+
+  if(adminMode){
+    let draggedCode = "";
+
+    el.querySelectorAll(".card").forEach(card => {
+      card.draggable = true;
+
+      card.addEventListener("dragstart", event => {
+        const handle = event.target.querySelector(".area-drag-handle:hover");
+        if(!handle){
+          event.preventDefault();
+          return;
+        }
+        draggedCode = card.dataset.code || "";
+        card.classList.add("area-dragging");
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", draggedCode);
+      });
+
+      card.addEventListener("dragend", () => {
+        draggedCode = "";
+        el.querySelectorAll(".card").forEach(item => {
+          item.classList.remove("area-dragging", "area-drop-before", "area-drop-after");
+        });
+      });
+
+      card.addEventListener("dragover", event => {
+        if(!draggedCode || draggedCode === card.dataset.code) return;
+        event.preventDefault();
+        const before = event.clientY < card.getBoundingClientRect().top + card.offsetHeight / 2;
+        card.classList.toggle("area-drop-before", before);
+        card.classList.toggle("area-drop-after", !before);
+      });
+
+      card.addEventListener("dragleave", () => {
+        card.classList.remove("area-drop-before", "area-drop-after");
+      });
+
+      card.addEventListener("drop", event => {
+        event.preventDefault();
+        const targetCode = card.dataset.code || "";
+        if(!draggedCode || draggedCode === targetCode) return;
+        const before = event.clientY < card.getBoundingClientRect().top + card.offsetHeight / 2;
+        const codes = getOrderedAreas().map(a => String(a?.[0] ?? "")).filter(c => c !== draggedCode);
+        const targetIndex = codes.indexOf(targetCode);
+        codes.splice(before ? targetIndex : targetIndex + 1, 0, draggedCode);
+        areaOrder = codes;
+        saveState();
+        render();
+      });
+    });
+  }
+
+  el.querySelectorAll(".oncall-input").forEach(input => {
+    input.addEventListener("click", e => e.stopPropagation());
+    input.addEventListener("keydown", e => e.stopPropagation());
+    input.addEventListener("input", () => {
+      const code = input.dataset.code;
+      const value = input.value.trim();
+      const card = input.closest(".card");
+      saveOnCall(code, value);
+      card.classList.toggle("oncall-active", !!value);
+      const preview = card.querySelector(".area-oncall-preview");
+      if(preview) preview.textContent = value;
+    });
+  });
+}
+
+document.getElementById("addAreaButton")?.addEventListener("click", addArea);
+
+/* =========================================================
+COVERAGE RENDERING
+========================================================= */
+const coverageDateSelector = document.getElementById("coverageDateSelector");
+const coverageGrid = document.getElementById("coverageGrid");
+
+const coverageCoordinatorContainers = {
+  psw: document.getElementById("coverageCoordinatorsPSW"),
+  nursing: document.getElementById("coverageCoordinatorsNursing"),
+  intake: document.getElementById("coverageCoordinatorsIntake")
+};
+
+const coverageNotesFields = {
+  psw: document.getElementById("notesPSW"),
+  nursing: document.getElementById("notesNursing"),
+  intake: document.getElementById("notesIntake")
+};
+
+const coverageSupervisors = document.getElementById("coverageSupervisors");
+const addCoverageSupervisor = document.getElementById("addCoverageSupervisor");
+const coverageReception = document.getElementById("coverageReception");
+const addCoverageReception = document.getElementById("addCoverageReception");
+const coverageClinicalSupervisors = document.getElementById("coverageClinicalSupervisors");
+const addCoverageClinicalSupervisor = document.getElementById("addCoverageClinicalSupervisor");
+
+function updateCoverageDateSelector(){
+  const label = document.getElementById("coverageDateLabel");
+  if(!label) return;
+  const month = selectedDate.toLocaleDateString("en-US", { month: "long" });
+  const day = selectedDate.getDate();
+  const today = new Date();
+  const isToday =
+    selectedDate.getFullYear() === today.getFullYear() &&
+    selectedDate.getMonth() === today.getMonth() &&
+    selectedDate.getDate() === today.getDate();
+  label.textContent = isToday ? `Coverage · Today · ${month} ${day}` : `Coverage · ${month} ${day}`;
+}
+
+function syncVisibleCoverageCoordinatorsToData(){
+  const current = ensureCoverageDate();
+  ["psw", "nursing", "intake"].forEach(key => {
+    const inputs = coverageCoordinatorContainers[key]?.querySelectorAll(".coverage-coordinator-row .coverage-input");
+    if(inputs?.length){
+      current[key].coordinators = Array.from(inputs).map(i => i.value);
+    }
+  });
+}
+
+function syncListSectionToData(listKey, containerEl, nameClass, schedClass){
+  const current = ensureCoverageDate();
+  const rows = containerEl.querySelectorAll(".coverage-supervisor-row");
+  rows.forEach((row, idx) => {
+    while(current[listKey].length <= idx){
+      current[listKey].push({ name: "", schedule: "" });
+    }
+    current[listKey][idx].name = row.querySelector("." + nameClass)?.value ?? "";
+    current[listKey][idx].schedule = row.querySelector("." + schedClass)?.value ?? "";
+  });
+}
+
+function renderCoverage(){
+  const current = ensureCoverageDate();
+  updateCoverageDateSelector();
+
+  ["psw", "nursing", "intake"].forEach(key => {
+    const container = coverageCoordinatorContainers[key];
+    if(!container) return;
+    if(current[key].coordinators.length === 0){
+      current[key].coordinators.push("");
+    }
+    container.innerHTML = "";
+
+    current[key].coordinators.forEach((name, idx) => {
+      const row = document.createElement("div");
+      row.className = "coverage-coordinator-row";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "coverage-input";
+      input.placeholder = "Add coordinator…";
+      input.autocomplete = "off";
+      input.value = name ?? "";
+      input.disabled = !adminMode;
+      input.addEventListener("input", () => {
+        if(!adminMode) return;
+        syncVisibleCoverageCoordinatorsToData();
+        saveState();
+      });
+      row.appendChild(input);
+
+      if(adminMode){
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "coverage-remove";
+        remove.textContent = "×";
+        remove.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          syncVisibleCoverageCoordinatorsToData();
+          current[key].coordinators.splice(idx, 1);
+          if(current[key].coordinators.length === 0) current[key].coordinators.push("");
+          saveState();
+          renderCoverage();
+        });
+        row.appendChild(remove);
+      }
+      container.appendChild(row);
+    });
+
+    coverageNotesFields[key].value = current[key].notes || "";
+    coverageNotesFields[key].disabled = !adminMode;
+  });
+
+  function renderScheduleList(containerEl, listKey, nameClass, schedClass, placeholderName){
+    containerEl.innerHTML = "";
+    current[listKey].forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "coverage-supervisor-row";
+
+      const nameInput = document.createElement("input");
+      nameInput.className = `coverage-input ${nameClass}`;
+      nameInput.type = "text";
+      nameInput.placeholder = placeholderName;
+      nameInput.value = item.name || "";
+      nameInput.disabled = !adminMode;
+      nameInput.addEventListener("input", () => {
+        if(!adminMode) return;
+        syncListSectionToData(listKey, containerEl, nameClass, schedClass);
+        saveState();
+      });
+
+      const schedInput = document.createElement("input");
+      schedInput.className = `coverage-input ${schedClass}`;
+      schedInput.type = "text";
+      schedInput.placeholder = "e.g. 8:00 AM – 4:00 PM";
+      schedInput.value = item.schedule || "";
+      schedInput.disabled = !adminMode;
+      schedInput.addEventListener("input", () => {
+        if(!adminMode) return;
+        syncListSectionToData(listKey, containerEl, nameClass, schedClass);
+        saveState();
+      });
+
+      row.appendChild(nameInput);
+      row.appendChild(schedInput);
+
+      if(adminMode){
+        const remove = document.createElement("button");
+        remove.className = "coverage-remove";
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          syncListSectionToData(listKey, containerEl, nameClass, schedClass);
+          current[listKey].splice(idx, 1);
+          saveState();
+          renderCoverage();
+        });
+        row.appendChild(remove);
+      }
+
+      containerEl.appendChild(row);
+    });
+  }
+
+  renderScheduleList(coverageSupervisors, "supervisors", "supervisor-name-input", "supervisor-schedule-input", "Enter supervisor…");
+  renderScheduleList(coverageReception, "reception", "reception-name-input", "reception-schedule-input", "Enter reception…");
+  renderScheduleList(coverageClinicalSupervisors, "clinicalSupervisors", "clinical-supervisor-name-input", "clinical-supervisor-schedule-input", "Enter clinical supervisor…");
+}
+
+addCoverageSupervisor.addEventListener("click", () => {
+  if(!adminMode) return;
+  syncListSectionToData("supervisors", coverageSupervisors, "supervisor-name-input", "supervisor-schedule-input");
+  ensureCoverageDate().supervisors.push({ name: "", schedule: "" });
+  saveState();
+  renderCoverage();
+});
+
+addCoverageReception.addEventListener("click", () => {
+  if(!adminMode) return;
+  syncListSectionToData("reception", coverageReception, "reception-name-input", "reception-schedule-input");
+  ensureCoverageDate().reception.push({ name: "", schedule: "" });
+  saveState();
+  renderCoverage();
+});
+
+addCoverageClinicalSupervisor.addEventListener("click", () => {
+  if(!adminMode) return;
+  syncListSectionToData("clinicalSupervisors", coverageClinicalSupervisors, "clinical-supervisor-name-input", "clinical-supervisor-schedule-input");
+  ensureCoverageDate().clinicalSupervisors.push({ name: "", schedule: "" });
+  saveState();
+  renderCoverage();
+});
+
+document.querySelectorAll(".coverage-add[data-coverage]").forEach(button => {
+  button.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if(!adminMode) return;
+    const key = button.dataset.coverage;
+    syncVisibleCoverageCoordinatorsToData();
+    ensureCoverageDate()[key].coordinators.push("");
+    saveState();
+    renderCoverage();
+  });
+});
+
+Object.keys(coverageNotesFields).forEach(key => {
+  coverageNotesFields[key].addEventListener("input", () => {
+    if(!adminMode) return;
+    ensureCoverageDate()[key].notes = coverageNotesFields[key].value;
+    saveState();
+  });
+});
+
+coverageGrid.querySelectorAll(".coverage-card").forEach(card => {
+  const toggle = card.querySelector(":scope > .coverage-card-toggle");
+  toggle?.addEventListener("click", () => {
+    const collapsed = card.classList.toggle("collapsed");
+    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  });
+});
+
+/* =========================================================
+IMPORTANT NOTES & OTHER SECTIONS
+========================================================= */
+const importantNotesField = document.getElementById("importantNotes");
+const importantEditorToolbar = document.getElementById("importantEditorToolbar");
+const importantFontSize = document.getElementById("importantFontSize");
+const importantTextColor = document.getElementById("importantTextColor");
+
+importantNotesField.addEventListener("input", () => {
+  if(!adminMode) return;
+  importantNotes = importantNotesField.innerHTML;
+  saveState();
+});
+
+importantEditorToolbar.querySelectorAll("[data-command]").forEach(btn => {
+  btn.addEventListener("mousedown", e => e.preventDefault());
+  btn.addEventListener("click", () => {
+    if(!adminMode) return;
+    importantNotesField.focus();
+    document.execCommand(btn.dataset.command, false, null);
+    importantNotes = importantNotesField.innerHTML;
+    saveState();
+  });
+});
+
+importantFontSize.addEventListener("change", () => {
+  if(!adminMode) return;
+  importantNotesField.focus();
+  document.execCommand("fontSize", false, importantFontSize.value);
+  importantNotes = importantNotesField.innerHTML;
+  saveState();
+});
+
+importantTextColor.addEventListener("input", () => {
+  if(!adminMode) return;
+  importantNotesField.focus();
+  document.execCommand("foreColor", false, importantTextColor.value);
+  importantNotes = importantNotesField.innerHTML;
+  saveState();
+});
+
+function refreshEditableFields(){
+  renderCoverage();
+  importantNotesField.setAttribute("contenteditable", adminMode ? "true" : "false");
+  importantNotesField.setAttribute("aria-readonly", adminMode ? "false" : "true");
+  importantNotesField.innerHTML = importantNotes || "";
+}
+
+function renderOnCallCoordinators(){
+  document.querySelectorAll("#oncallCoordinatorsTable td").forEach(cell => {
+    const r = Number(cell.dataset.row);
+    const c = Number(cell.dataset.col);
+    const val = onCallCoordinators[r]?.[c] || "";
+    if(adminMode){
+      cell.innerHTML = `<input class="oncall-edit" data-row="${r}" data-col="${c}" value="${escapeHTML(val)}" autocomplete="off">`;
+    }else{
+      cell.textContent = val;
+    }
+  });
+
+  document.querySelectorAll(".oncall-edit").forEach(input => {
+    input.addEventListener("input", () => {
+      const r = Number(input.dataset.row);
+      const c = Number(input.dataset.col);
+      if(!onCallCoordinators[r]) onCallCoordinators[r] = [];
+      onCallCoordinators[r][c] = input.value;
+      saveState();
+    });
+  });
+}
+
+function renderDirectory(){
+  directoryTableOrder.forEach(tbodyId => {
+    const tbody = document.getElementById(tbodyId);
+    if(!tbody) return;
+    const rows = Array.isArray(directoryData[tbodyId]) ? directoryData[tbodyId] : [];
+    tbody.innerHTML = "";
+
+    rows.forEach((row, rIdx) => {
+      const tr = document.createElement("tr");
+      row.forEach((val, cIdx) => {
+        const td = document.createElement("td");
+        if(cIdx === 1) td.classList.add("role");
+        if(adminMode){
+          const input = document.createElement("input");
+          input.className = "directory-edit";
+          input.value = String(val ?? "");
+          input.addEventListener("input", () => {
+            directoryData[tbodyId][rIdx][cIdx] = input.value;
+            saveState();
+          });
+          td.appendChild(input);
+        }else{
+          td.textContent = String(val ?? "");
+        }
+        tr.appendChild(td);
+      });
+
+      if(adminMode){
+        const actionTd = document.createElement("td");
+        actionTd.className = "directory-action-cell";
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "directory-remove";
+        removeBtn.textContent = "−";
+        removeBtn.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          directoryData[tbodyId].splice(rIdx, 1);
+          saveState();
+          renderDirectory();
+        });
+        actionTd.appendChild(removeBtn);
+        tr.appendChild(actionTd);
+      }
+
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+document.querySelectorAll("[data-directory-add]").forEach(btn => {
+  btn.addEventListener("pointerdown", e => {
+    if(!adminMode) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const tbodyId = btn.dataset.directoryAdd;
+    const cols = document.getElementById(tbodyId)?.closest(".directory-table")?.querySelectorAll("thead th").length || 1;
+    if(!Array.isArray(directoryData[tbodyId])) directoryData[tbodyId] = [];
+    directoryData[tbodyId].push(Array(cols).fill(""));
+    saveState();
+    renderDirectory();
+  });
+});
+
+function refreshAllUI(){
+  render();
+  refreshEditableFields();
+  renderOnCallCoordinators();
+  renderDirectory();
+}
+
+/* =========================================================
+CALENDAR & DAY SWITCHING
+========================================================= */
+const calendarOverlay = document.getElementById("calendarOverlay");
+const calendarClose = document.getElementById("calendarClose");
+const calendarMonth = document.getElementById("calendarMonth");
+const calendarDays = document.getElementById("calendarDays");
+
+const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function sameDate(a, b){
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function renderCalendar(){
+  const year = calendarView.getFullYear();
+  const month = calendarView.getMonth();
+  calendarMonth.textContent = `${monthNames[month]} ${year}`;
+  calendarDays.innerHTML = "";
+
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const previousLast = new Date(year, month, 0);
+  const start = firstDay.getDay();
+  const total = Math.ceil((start + lastDay.getDate()) / 7) * 7;
+  const today = new Date();
+
+  for(let i = 0; i < total; i++){
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calendar-day";
+
+    let date, day, other = false;
+    if(i < start){
+      day = previousLast.getDate() - start + i + 1;
+      date = new Date(year, month - 1, day);
+      other = true;
+    }else if(i - start >= lastDay.getDate()){
+      day = i - start - lastDay.getDate() + 1;
+      date = new Date(year, month + 1, day);
+      other = true;
+    }else{
+      day = i - start + 1;
+      date = new Date(year, month, day);
+    }
+
+    button.textContent = day;
+    if(other) button.classList.add("other");
+    if(sameDate(date, today)) button.classList.add("today");
+    if(sameDate(date, selectedDate)) button.classList.add("selected");
+
+    button.addEventListener("click", () => {
+      if(adminMode) saveState();
+      else saveLocalOnly();
+
+      selectedDate = date;
+      const newKey = getCoverageDateKey(selectedDate);
+      const lastActive = localStorage.getItem(LAST_ACTIVE_DAY_KEY);
+
+      if(lastActive && lastActive !== newKey && !coverageData[newKey]){
+        resetDailyEditableFieldsForNewDay(newKey);
+        saveLocalOnly();
+      }
+
+      coverageMode = newKey;
+      updateCoverageMonthTitle();
+      renderCoverage();
+      render();
+      refreshEditableFields();
+      calendarOverlay.classList.remove("show");
+      renderCalendar();
+    });
+
+    calendarDays.appendChild(button);
+  }
+}
+
+coverageDateSelector.addEventListener("click", () => {
+  renderCalendar();
+  calendarOverlay.classList.add("show");
+});
+calendarClose.addEventListener("click", () => calendarOverlay.classList.remove("show"));
+calendarOverlay.addEventListener("click", e => {
+  if(e.target === calendarOverlay) calendarOverlay.classList.remove("show");
+});
+
+function updateCoverageMonthTitle(){
+  const coverageTitle = "Coverage " + selectedDate.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+  document.title = coverageTitle;
+  updateCoverageDateSelector();
+}
+
+updateCoverageMonthTitle();
+renderCalendar();
+render();
+refreshEditableFields();
+renderOnCallCoordinators();
+renderDirectory();
+setFirebaseStatus("", "Connecting…");
+</script>
+
+</body>
+</html>
