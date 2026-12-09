@@ -525,11 +525,167 @@ body.dark .oncall-coordinators-table td{
   color:var(--blue);
 }
 
-.code{
-  margin-left:6px;
-  color:var(--muted);
+.area-code-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:28px;
+  padding:4px 10px;
+  border:1px solid rgba(var(--accent-rgb),.34);
+  border-radius:8px;
+  background:rgba(var(--accent-rgb),.08);
+  color:var(--blue);
   font-size:11px;
+  font-weight:800;
+  letter-spacing:.035em;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .15s ease;
+}
+.area-code-btn:hover,
+.card.postal-open .area-code-btn{
+  background:rgba(var(--accent-rgb),.16);
+  border-color:rgba(var(--accent-rgb),.65);
+  box-shadow:0 0 12px rgba(var(--accent-rgb),.14);
+}
+.area-code-btn:active{
+  transform:scale(.96);
+}
+.area-code-btn .code-caret{
+  font-size:9px;
+  opacity:.8;
+  transition:transform .2s ease;
+}
+.card.postal-open .area-code-btn .code-caret{
+  transform:rotate(180deg);
+}
+.card.open{
+  flex-wrap:wrap;
+}
+.card.open > .area{
+  flex:0 0 100%;
+  width:100%;
+}
+.card.open > .details-wrapper{
+  flex:0 0 100%;
+  width:100%;
+  border-top:1px solid rgba(var(--accent-rgb),.12);
+}
+.card.open > .postal-code-panel{
+  flex:0 0 100%;
+  width:100%;
+}
+.postal-code-panel{
+  display:none;
+  padding:11px 14px 13px;
+  border-top:1px solid var(--line);
+  background:rgba(var(--accent-rgb),.045);
+}
+.card.postal-open .postal-code-panel{display:block;}
+.postal-code-panel-heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  margin-bottom:8px;
+  color:var(--text);
+  font-size:11px;
+  font-weight:850;
+}
+.postal-code-source{
+  color:var(--secondary);
+  font-size:10px;
   font-weight:600;
+}
+.postal-code-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+.postal-code-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 8px;
+  border:1px solid rgba(var(--accent-rgb),.24);
+  border-radius:7px;
+  background:var(--panel-solid);
+  color:var(--text);
+  font-size:11px;
+  font-weight:750;
+  line-height:1.2;
+}
+.postal-chip-remove{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:15px;
+  height:15px;
+  padding:0;
+  border:0;
+  border-radius:4px;
+  background:rgba(255,82,82,.14);
+  color:#ff5252;
+  font-size:12px;
+  font-weight:800;
+  line-height:1;
+  cursor:pointer;
+}
+.postal-chip-remove:hover{
+  background:rgba(255,82,82,.26);
+}
+.postal-add-form{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.postal-add-input{
+  width:110px;
+  height:25px;
+  padding:0 7px;
+  border:1px solid rgba(var(--accent-rgb),.32);
+  border-radius:7px;
+  background:var(--input);
+  color:var(--text);
+  font-size:11px;
+  font-weight:700;
+}
+.postal-add-btn{
+  height:25px;
+  padding:0 8px;
+  border:1px solid rgba(var(--accent-rgb),.40);
+  border-radius:7px;
+  background:rgba(var(--accent-rgb),.12);
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+.postal-add-btn:hover{
+  background:rgba(var(--accent-rgb),.20);
+}
+.postal-code-notes{
+  display:grid;
+  gap:3px;
+  margin-top:8px;
+  color:var(--secondary);
+  font-size:10px;
+  line-height:1.4;
+}
+.postal-code-empty{
+  color:var(--secondary);
+  font-size:10px;
+  font-style:italic;
+}
+body.dark .postal-code-chip{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(155,109,255,.32);
+}
+@media(max-width:750px){
+  .postal-code-panel{padding:11px 12px;}
 }
 
 .area-oncall-preview{
@@ -4972,6 +5128,16 @@ if(!Array.isArray(areaOrder)){
   areaOrder = [];
 }
 
+let customPostalCodes =
+  localGet(
+    "paramedCustomPostalCodes",
+    {}
+  );
+
+if(!customPostalCodes || typeof customPostalCodes !== "object" || Array.isArray(customPostalCodes)){
+  customPostalCodes = {};
+}
+
 /* =========================================================
 DEFAULT COVERAGE
 ========================================================= */
@@ -5620,6 +5786,10 @@ const initialDirectoryData = {
     [
       "CSR Right Fax",
       "(416) 977-2781"
+    ],
+    [
+      "ParaMed Downtown Office",
+      "416-977-5008"
     ]
   ]
 };
@@ -5666,6 +5836,22 @@ function normalizeDirectoryData(
 
     }
   );
+
+  if(!Array.isArray(result.officePhonesDirectoryBody)){
+    result.officePhonesDirectoryBody = [];
+  }
+
+  const hasDowntownPhone = result.officePhonesDirectoryBody.some(row=>
+    String(row?.[0] ?? "").toLowerCase().includes("paramed downtown") ||
+    String(row?.[1] ?? "").replace(/[^0-9]/g,"") === "4169775008"
+  );
+
+  if(!hasDowntownPhone){
+    result.officePhonesDirectoryBody.push([
+      "ParaMed Downtown Office",
+      "416-977-5008"
+    ]);
+  }
 
   return result;
 
@@ -5779,7 +5965,7 @@ function parseFirebaseDirectoryData(
     }
   );
 
-  return parsed;
+  return normalizeDirectoryData(parsed);
 
 }
 
@@ -6232,6 +6418,7 @@ function getFirebasePayload(){
     customAreas:
       getFirebaseCustomAreas(),
     areaOrder,
+    customPostalCodes,
     coverageData,
     importantNotes,
     onCallCoordinators:
@@ -6383,6 +6570,11 @@ function saveState(){
   );
 
   localSet(
+    "paramedCustomPostalCodes",
+    customPostalCodes
+  );
+
+  localSet(
     "paramedCoverage",
     coverageData
   );
@@ -6429,6 +6621,11 @@ function saveLocalOnly(){
   localSet(
     "paramedAreaOrder",
     areaOrder
+  );
+
+  localSet(
+    "paramedCustomPostalCodes",
+    customPostalCodes
   );
 
   localSet(
@@ -6567,6 +6764,17 @@ onSnapshot(
         areaOrder = remote.areaOrder
           .map(code=>String(code ?? ""))
           .filter(Boolean);
+
+      }
+
+      if(
+        remote.customPostalCodes &&
+        typeof remote.customPostalCodes === "object" &&
+        !Array.isArray(remote.customPostalCodes) &&
+        (!localSavePending || firstFirebaseLoad)
+      ){
+
+        customPostalCodes = remote.customPostalCodes;
 
       }
 
@@ -7574,6 +7782,187 @@ function addArea(){
 
 }
 
+
+/* =========================================================
+POSTAL CODES BY AREA
+Source: Toronto coverage / postal-code reference PDF supplied
+========================================================= */
+
+const postalCodeByArea = {
+  "TCCN1":{
+    sourceArea:"TCCN1 Midtown North",
+    codes:["M1B","M1G","M1H","M1P","M1R","M1S","M1T","M1V","M1W","M2J","M2H","M2L","M2P","M3A","M3B","M3C","M4A","M4B","M4G","M4H","M4N","M4P","M4S","M4T","M4V","M4W"]
+  },
+  "TCCN2":{
+    sourceArea:"TCCN2 Eglinton & Dufferin",
+    codes:["M6E"]
+  },
+  "TCCN3":{
+    sourceArea:"TCCN3 Midtown",
+    codes:["M2K","M2N","M2M","M2R","M3H","M4R","M5M","M5N","M5P","M5R","M6A","M6B","M6C"]
+  },
+  "TCCS1":{
+    sourceArea:"TCCS1 High Park North",
+    codes:["M6P"],
+    notes:["Quebec Buildings","Rankin Buildings"]
+  },
+  "TCCS2":{
+    sourceArea:"TCCS2 Dovercourt",
+    codes:["M6H (North of Bloor)"],
+    notes:["1140 Bloor West"]
+  },
+  "TCCS3":{
+    sourceArea:"TCCS3 Christie Pits",
+    codes:["M6G (North of Bloor)"],
+    notes:["11 & 39 Winona","Melita Buildings"]
+  },
+  "TCCS4":{
+    sourceArea:"TCCS4 Liberty Village",
+    codes:["M6J (South of Queen)","M6K"],
+    notes:["Dowling"]
+  },
+  "TCCS5":{
+    sourceArea:"TCCS5 University",
+    codes:["M5S","M5T","M4Y"]
+  },
+  "TCCS6":{
+    sourceArea:"TCCS6 Trinity Bellwoods",
+    codes:["M6J (North of Queen)"]
+  },
+  "TCCS7":{
+    sourceArea:"TCCS7 Dufferin Grove",
+    codes:["M6G (South of Bloor)","M6H (South of Bloor)"],
+    notes:["72 Clinton"]
+  },
+  "TCES1":{
+    sourceArea:"TCES1 East York",
+    codes:["M1C","M1E","M1J","M1K","M1L","M1N","M1M","M4C","M4E","M4J","M4K","M4L","M4M","M5A"]
+  },
+  "TCES2":{
+    sourceArea:"TCES2 Downtown",
+    codes:["M4X","M5B","M5C","M5E","M5J","M5G","M5H","M5K","M5L","M5V","M5X","M5W"],
+    notes:["Do not accept Island clients for M5J and some of M5V"]
+  },
+  "TCW1":{
+    sourceArea:"TCW1 High Park",
+    codes:["M6R","M6S"],
+    notes:["Southport Buildings"]
+  },
+  "TCW2":{
+    sourceArea:"TCW2 Rockcliffe-Smythe",
+    codes:["M8X","M6N"]
+  },
+  "TCW3":{
+    sourceArea:"TCW3 South Etobicoke",
+    codes:["M8V","M8W","M8Y"]
+  },
+  "TCW4":{
+    sourceArea:"TCW4 Etobicoke",
+    codes:["M6M","M6L","M9N","M9P","M9R","M9W","M9C","M9B","M9A","M8Z","M9M","M9V","M9L","M3L","M3K","M3J","M3N","M3M","M3S"]
+  },
+  "NUR GR 11":{
+    sourceArea:"TCCS1 EXP Downtown Central",
+    codes:["M4X","M4Y","M5B","M5E","M5G","M5H","M5J","M5S","M5T","M5V","M5X","M6J"],
+    notes:["Do not accept Island clients for M5J and some of M5V"]
+  },
+  "NUR GR 12":{
+    sourceArea:"TCW1 EXP Downtown West",
+    codes:["M6C","M6G","M6H","M6K","M6R"]
+  },
+  "NUR GR 13":{
+    sourceArea:"TCW2 EXP Toronto West",
+    codes:["M6M","M6N","M6S","M8X","M8V","M8W","M8Y","M8Z","M9A","M6E","M6P"]
+  },
+  "NUR GR 14":{
+    sourceArea:"TCCS6 EXP York",
+    codes:["M2L","M3C","M4A","M4B","M4G","M4N","M4P","M4R","M4S","M4T","M4V","M4W","M5M","M5N","M5P","M5R","M6A","M6B"]
+  },
+  "NUR GR 15":{
+    sourceArea:"TCEN1 EXP Toronto East",
+    codes:["M1L","M1N","M4C","M4E","M4H","M4J","M4K","M4L","M4M","M5A"]
+  },
+  "OT":{
+    sourceArea:"OT",
+    codes:[],
+    notes:["All of OT for TC HCCSS"]
+  }
+};
+
+function getAreaPostalEntry(code, areaName = ""){
+  const base = postalCodeByArea[code];
+  const saved = customPostalCodes[code];
+  if(!base && !saved){
+    return {
+      sourceArea: areaName ? `${code} ${areaName}` : code,
+      codes: [],
+      notes: []
+    };
+  }
+  const codes = Array.isArray(saved)
+    ? saved
+    : (base?.codes ? [...base.codes] : []);
+  return {
+    sourceArea: base?.sourceArea || (areaName ? `${code} ${areaName}` : code),
+    codes,
+    notes: base?.notes ? [...base.notes] : []
+  };
+}
+
+function addPostalCodeToArea(code, rawCode){
+  if(!adminMode) return;
+  const val = String(rawCode || "").trim().toUpperCase();
+  if(!val) return;
+  const entry = getAreaPostalEntry(code);
+  if(!entry.codes.includes(val)){
+    customPostalCodes[code] = [...entry.codes, val];
+    saveState();
+  }
+}
+
+function removePostalCodeFromArea(code, index){
+  if(!adminMode) return;
+  const entry = getAreaPostalEntry(code);
+  const next = entry.codes.filter((_, idx) => idx !== index);
+  customPostalCodes[code] = next;
+  saveState();
+}
+
+function renderPostalCodePanel(code, areaName = ""){
+  const entry = getAreaPostalEntry(code, areaName);
+  const chipsMarkup = entry.codes.map((item, idx)=>`
+    <span class="postal-code-chip">
+      <span>${escapeHTML(item)}</span>
+      ${adminMode ? `<button type="button" class="postal-chip-remove" data-postal-remove="${escapeHTML(code)}" data-postal-index="${idx}" title="Remove postal code" aria-label="Remove ${escapeHTML(item)}">×</button>` : ""}
+    </span>
+  `).join("");
+
+  const addFormMarkup = adminMode ? `
+    <span class="postal-add-form">
+      <input type="text" class="postal-add-input" data-postal-input="${escapeHTML(code)}" placeholder="New code…" autocomplete="off">
+      <button type="button" class="postal-add-btn" data-postal-add="${escapeHTML(code)}">+ Add</button>
+    </span>
+  ` : "";
+
+  const codeMarkup = (entry.codes.length || adminMode)
+    ? `<div class="postal-code-list">${chipsMarkup}${addFormMarkup}</div>`
+    : `<div class="postal-code-empty">No postal codes listed</div>`;
+
+  const notesMarkup = entry.notes?.length
+    ? `<div class="postal-code-notes">${entry.notes.map(item=>`<div>• ${escapeHTML(item)}</div>`).join("")}</div>`
+    : "";
+
+  return `
+    <div class="postal-code-panel">
+      <div class="postal-code-panel-heading">
+        <span>Postal codes (${escapeHTML(code)})</span>
+        <span class="postal-code-source">${escapeHTML(entry.sourceArea)}</span>
+      </div>
+      ${codeMarkup}
+      ${notesMarkup}
+    </div>
+  `;
+}
+
 /* =========================================================
 RENDER AREAS
 ========================================================= */
@@ -7648,10 +8037,6 @@ function render(){
                         autocomplete="off">`
                     : escapeHTML(d.area)
                 }
-
-                <span class="code">
-                  · ${escapeHTML(code)}
-                </span>
 
               </span>
 
@@ -7872,9 +8257,35 @@ function render(){
 
               </div>
 
+              <!-- AREA CODE BUTTON -->
+
+              <div class="info area-code-cell" style="flex:0 0 auto;min-width:120px;">
+
+                <div>
+
+                  <div class="label">
+                    Area Code
+                  </div>
+
+                  <button
+                    class="area-code-btn"
+                    type="button"
+                    data-postal-toggle="${escapeHTML(code)}"
+                    aria-expanded="false"
+                    title="Show or edit postal codes">
+                    <span>${escapeHTML(code)}</span>
+                    <span class="code-caret" aria-hidden="true">▾</span>
+                  </button>
+
+                </div>
+
+              </div>
+
             </div>
 
           </div>
+
+          ${renderPostalCodePanel(code, d.area)}
 
         </article>
 
@@ -7922,7 +8333,8 @@ function render(){
             other=>{
 
               other.classList.remove(
-                "open"
+                "open",
+                "postal-open"
               );
 
               const btn =
@@ -7937,6 +8349,18 @@ function render(){
                   "false"
                 );
 
+              }
+
+              const codeBtn =
+                other.querySelector(
+                  ".area-code-btn"
+                );
+
+              if(codeBtn){
+                codeBtn.setAttribute(
+                  "aria-expanded",
+                  "false"
+                );
               }
 
             }
@@ -7975,6 +8399,86 @@ function render(){
 
     }
   );
+
+  /* =====================================================
+  AREA CODE / POSTAL CODE TOGGLES & EDITING
+  ===================================================== */
+
+  function refreshCardPostalPanel(card, code, areaName){
+    const oldPanel = card.querySelector(".postal-code-panel");
+    if(!oldPanel) return;
+    const temp = document.createElement("div");
+    temp.innerHTML = renderPostalCodePanel(code, areaName).trim();
+    const newPanel = temp.firstElementChild;
+    oldPanel.replaceWith(newPanel);
+    bindPostalPanelEvents(card, code, areaName);
+  }
+
+  function bindPostalPanelEvents(card, code, areaName){
+    card.querySelectorAll("[data-postal-remove]").forEach(btn=>{
+      btn.addEventListener("click", event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        const idx = Number(btn.dataset.postalIndex);
+        removePostalCodeFromArea(code, idx);
+        refreshCardPostalPanel(card, code, areaName);
+      });
+    });
+
+    const addBtn = card.querySelector("[data-postal-add]");
+    const addInput = card.querySelector("[data-postal-input]");
+
+    if(addInput){
+      addInput.addEventListener("click", e=>e.stopPropagation());
+      addInput.addEventListener("keydown", e=>{
+        e.stopPropagation();
+        if(e.key === "Enter"){
+          e.preventDefault();
+          addPostalCodeToArea(code, addInput.value);
+          refreshCardPostalPanel(card, code, areaName);
+          card.querySelector("[data-postal-input]")?.focus();
+        }
+      });
+    }
+
+    if(addBtn && addInput){
+      addBtn.addEventListener("click", event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        addPostalCodeToArea(code, addInput.value);
+        refreshCardPostalPanel(card, code, areaName);
+        card.querySelector("[data-postal-input]")?.focus();
+      });
+    }
+  }
+
+  el.querySelectorAll(".card").forEach(card=>{
+    const code = card.dataset.code || "";
+    const areaTitleEl = card.querySelector(".area-title-edit");
+    const areaName = areaTitleEl ? areaTitleEl.value : (card.querySelector(".area-name > span:last-child")?.textContent?.trim() || "");
+    bindPostalPanelEvents(card, code, areaName);
+  });
+
+  el.querySelectorAll(".area-code-btn").forEach(button=>{
+    button.addEventListener("click",event=>{
+      event.preventDefault();
+      event.stopPropagation();
+
+      const card = button.closest(".card");
+      const wasOpen = card.classList.contains("postal-open");
+
+      el.querySelectorAll(".card.postal-open").forEach(other=>{
+        other.classList.remove("postal-open");
+        const otherButton = other.querySelector(".area-code-btn");
+        otherButton?.setAttribute("aria-expanded","false");
+      });
+
+      if(!wasOpen){
+        card.classList.add("postal-open");
+        button.setAttribute("aria-expanded","true");
+      }
+    });
+  });
 
   /* =====================================================
   SUPERVISOR PHONE
@@ -10454,6 +10958,28 @@ function renderCalendar(){
     button.addEventListener(
       "click",
       ()=>{
+
+        /*
+          Flush the currently visible date before changing the
+          calendar selection. Each calendar date keeps its own
+          saved record; a newly selected date starts blank.
+        */
+        if(adminMode){
+          ensureCoverageDate();
+          syncVisibleCoverageCoordinatorsToData();
+          syncVisibleSupervisorsToData();
+          syncVisibleReceptionToData();
+          syncVisibleClinicalSupervisorsToData();
+
+          Object.keys(coverageNotesFields).forEach(key=>{
+            if(coverageNotesFields[key]){
+              coverageData[coverageMode][key].notes =
+                coverageNotesFields[key].value;
+            }
+          });
+
+          saveState();
+        }
 
         selectedDate =
           date;
